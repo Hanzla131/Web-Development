@@ -1,0 +1,75 @@
+
+# Python cache and environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Node dependencies
+node_modules/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Credentials and private keys
+secrets/
+*service-account*.json
+*serviceAccount*.json
+*credentials*.json
+*.pem
+*.key
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Temporary files
+.pytest_cache/
+.jarvis_data/
+*.log
+*.tmp
+
+# Editor settings
+.vscode/
+.idea/
+
+# Operating system
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Build folders
+dist/
+build/
+
+# Large backup archives
+*.zip
+
+# AI models and downloaded model caches
+models/
+**/models/
+*.onnx
+*.gguf
+*.safetensors
+
+# Python virtual environments
+**/.venv/
+**/venv/
+**/env/
+
+# Runtime AI data
+**/.jarvis_data/
+# All project backups
+**/backups/
+**/backup/
+**/*backup*/
+
+# Private portfolio data
+**/portfolio_db.json
+**/contact_messages*
+# Old personal portfolio backup
+/My Portfolio Aug 2026 - BAckup ANd Changing/

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>CSS Animation Example</title>
+  <style>
+    /* Keyframes for animation */
+  @keyframes bounce {
+  from   { transform: translateY(0); }
+  to { transform: translateY(-100px); }
+}
+
+
+    /* Animated box */
+    .animated-box {
+      width: 150px;
+      height: 150px;
+      background-color: red;
+      margin: 50px auto; /* center the box */
+      animation-name: bounce;      /* use keyframes */
+      animation-duration: 4s;           /* run in 4 seconds */
+      animation-iteration-count: infinite; /* repeat forever */
+      animation-timing-function: linear;   /* constant speed */
+    }
+  </style>
+</head>
+<body>
+  <h2 style="text-align:center;">CSS Animation Example</h2>
+  <div class="animated-box"></div>
+</body>
+</html>

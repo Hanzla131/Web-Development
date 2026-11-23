@@ -1,0 +1,126 @@
+.container {
+  display: grid;
+  grid-template-rows: auto 1fr auto; /* Header, Content, Footer */
+  height: 100vh;
+}
+
+.header {
+  background-color:darkgreen;
+  color: white;
+  font-style: italic;
+  line-height: 2;
+  text-align: center;
+  padding: 20px;
+}
+
+.content {
+  background-color: darkcyan;
+  color: white; 
+  padding: 20px;
+  font-size: 18px;
+}
+.content:hover{cursor: pointer;color: orange;}
+
+.footer {
+  background-color: darkgrey;
+  color: black;
+  text-align: center;
+  padding: 15px;
+}
+.content table {border: 5px solid black;}
+.content table th{border: 3px solid black;}
+.content table td {border: 3px solid black;}
+.animated-box{      width: 150px;
+      height: 100px;
+      background-color: grey;
+      margin: 50px auto; /* center the box */
+      animation-name:slideRight;      /* use keyframes */
+      animation-duration: 4s;}
+      .animated-box {animation-iteration-count:3; /* repeat forever */
+      animation-timing-function: linear;   /* constant speed */}          
+     
+.animated-square {      width: 150px;
+      height: 100px;
+      background-color:darkgoldenrod;
+      margin: 50px auto; /* center the box */
+      animation-name:zoomIn;      /* use keyframes */
+      animation-duration: 4s;}
+      .animated-square{animation-iteration-count: infinite; /* repeat forever */
+      animation-timing-function: linear;   /* constant speed */} 
+
+
+      .animated-rectangle  {      width: 150px;
+      height: 100px;
+      background-color:darkorange;
+      margin: 50px auto; /* center the box */
+      animation-name:slideUpDown;      /* use keyframes */
+      animation-duration: 3s;}
+      .animated-rectangle{animation-iteration-count: infinite; /* repeat forever */
+      animation-timing-function: linear;   /* constant speed */} 
+ 
+.animated-pentagon {       width: 150px;
+      height: 100px;
+      background-color:black;
+      margin: 50px auto; /* center the box */
+      animation-name:pulse;      /* use keyframes */
+      animation-duration: 2s;}
+      .animated-pentagon{animation-iteration-count: infinite; /* repeat forever */
+      animation-timing-function: linear;   /* constant speed */} 
+
+      .animated-oval   {       width: 120px;
+      height: 80px;
+      background-color:white;
+      margin: 50px auto; /* center the box */
+      animation-name:shrink;      /* use keyframes */
+      animation-duration: 3s;}
+      .animated-oval{animation-iteration-count: 6; /* repeat forever */
+      animation-timing-function: linear;   /* constant speed */} 
+  
+   .color-box {
+      background-color: red;
+      transition: background-color 2s;
+    }
+    .color-box:hover {
+      background-color:darkslategrey;
+    }
+  .size-box {
+      background-color: green;
+      transition: width 12s, height 12s;
+    }
+    .size-box:hover {
+      width: 200px;
+      height: 200px;
+    }
+  .opacity-box {
+      background-color: purple;
+      transition: opacity 10s;
+    }
+    .opacity-box:hover {
+      opacity: 0.2;
+    }
+  .radius-box {
+      background-color: teal;
+      transition: border-radius 2s;
+    }
+    .radius-box:hover {
+      border-radius: 50%;
+    }
+
+.shadow-box {
+      background-color: brown;
+      transition: box-shadow 3s;
+    }
+    .shadow-box:hover {
+      box-shadow: 10px 10px 20px  black;
+    }
+
+
+  .timing-box {
+      background-color: navy;
+      transition: transform 2s ease-in-out;
+    }
+    .timing-box:hover {
+      transform: translateY(-10px);
+    }
+.var name="Hanzla";
+      .var age=14:

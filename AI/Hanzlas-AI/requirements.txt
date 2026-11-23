@@ -1,0 +1,26 @@
+# Hanzla's AI v5 - runtime dependencies (all free / open source, all run locally)
+
+# --- core ---------------------------------------------------------------------------------
+sounddevice>=0.4.6             # microphone + speaker output (ships its own PortAudio, no compiler needed)
+numpy>=1.26
+psutil>=7.0.0                  # live stats, Game Mode, battery triggers
+pypdf>=4.0.0                   # read/summarise PDFs
+
+# --- desktop HUD --------------------------------------------------------------------------
+pywebview>=5.3                 # frameless native window (uses the Edge WebView2 runtime built into Windows 10/11)
+mss>=9.0.1                     # fast screen capture for Screen Vision
+Pillow>=10.3.0
+
+# --- offline voice ------------------------------------------------------------------------
+faster-whisper>=1.0.3          # speech-to-text, INT8 on CPU (base.en / small.en)
+kokoro-onnx>=0.4.9             # natural text-to-speech (model files fetched once by download_models.bat)
+openwakeword>=0.6.0            # wake word engine ("Hey Hanzla" with a custom model, see docs/WAKE_WORD.md)
+
+# --- headless web actions -----------------------------------------------------------------
+playwright>=1.45               # drives your installed Microsoft Edge invisibly - no browser download needed
+
+# --- optional / fallbacks -----------------------------------------------------------------
+SpeechRecognition>=3.10.0      # only used for the PyAudio fallback or if you opt in to cloud recognition
+audioop-lts>=0.2.1; python_version >= "3.13"
+pyaudio>=0.2.14; sys_platform == "darwin"
+pyttsx3>=2.90; sys_platform != "win32"

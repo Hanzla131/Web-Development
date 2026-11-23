@@ -1,0 +1,26 @@
+[
+    {
+        "id": 1,
+        "application": "WhatsApp",
+        "url": "https://web.whatsapp.com",
+        "recipient": "Asad Friend H.S",
+        "message": "Hello",
+        "scheduled_time": "2026-11-14 18:16:00",
+        "repeat_count": 2,
+        "interval_seconds": 4,
+        "sent_count": 0,
+        "status": "Cancelled"
+    },
+    {
+        "id": 2,
+        "application": "WhatsApp",
+        "url": "https://web.whatsapp.com",
+        "recipient": "Uzma",
+        "message": "HAnzla",
+        "scheduled_time": "2026-11-14 18:22:00",
+        "repeat_count": 3,
+        "interval_seconds": 4,
+        "sent_count": 0,
+        "status": "Cancelled"
+    }
+]

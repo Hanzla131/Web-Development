@@ -1,0 +1,93 @@
+.container {
+  display: grid;
+  grid-template-rows: auto 1fr auto; /* Header, Content, Footer */
+  height: 100vh;
+}
+
+.header {
+  background-color:darkgreen;
+  color:white;
+  font-style: italic;
+  line-height: 2;
+  text-align: center;
+  padding: 20px;
+  font-size: 15px;
+}
+
+.content {
+  background-color: darkcyan;
+  color: white; 
+  padding: 50px;
+  font-size: 18px;
+}
+.content:hover{cursor: pointer;color:navajowhite; }
+
+.footer {
+  background-color: darkgrey;
+  color: black;
+  text-align: center;
+  padding: 5px;
+  font-style: italic;
+  font-weight: bold;
+  background-size: 20px;
+}
+.footer:hover{cursor: pointer;color: purple;}
+
+
+
+.content table {border: 5px solid black;}
+.content table th{border: 3px solid black;}
+.content table td {border: 3px solid black;}
+
+  .color-box {
+      background-color: brown;
+      transition: background-color 5s;
+    }
+    .color-box:hover {
+      background-color:darkcyan;
+    }
+ .opacity-box {
+      background-color: purple;
+      transition: opacity 6s;
+    }
+    .opacity-box:hover {
+      opacity: 0.2;
+    }
+       .move-box {
+      background-color:darksalmon;
+      transition: transform 5s;
+    }
+    .move-box:hover {
+      transform: translateX(100px);
+    }
+
+ .shadow-box {
+      background-color: brown;
+      transition: box-shadow 2s;
+    }
+    .shadow-box:hover {
+      box-shadow: 10px 10px 20px gray;
+    } 
+ .radius-box {
+      background-color:floralwhite;
+      transition: border-radius 2s;
+    }
+    .radius-box:hover {
+      border-radius: 60%;
+    }
+     .timing-box {
+      background-color:darkgoldenrod;
+      transition: transform 4s ease-in-out;
+    }
+    .timing-box:hover {
+      transform: translateY(-30px);
+    }
+.animated-pentagon {       width: 150px;
+      height: 100px;
+      background-color:black;
+      margin: 50px auto; /* center the box */
+      animation-name:pulse;      /* use keyframes */
+      animation-duration: 4s;}
+      .animated-pentagon{animation-iteration-count: infinite; /* repeat forever */
+      animation-timing-function: linear;   /* constant speed */} 
+      

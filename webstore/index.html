@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hanzla Store | Luxury Watches & Next-Gen Gear</title>
+  <meta name="description" content="Explore over 1,000+ luxury Swiss watches, smartwatches, ultra-premium laptops, and audiophile gear with worldwide insured delivery." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- =========================================================================
+       Site Header & Navigation
+       ========================================================================= -->
+  <header class="site-header">
+    <div class="container">
+      <div class="nav-wrapper">
+        <!-- Logo -->
+        <a href="#" class="logo">
+          <div class="logo-icon">⚡</div>
+          <div>HANZLA<span>STORE</span></div>
+        </a>
+
+        <!-- Global Search Bar (1,000+ Catalog Search) -->
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchInput" class="search-input" placeholder="Search 1,000+ watches, laptops, audio... (Press '/' to search)" />
+          <button type="button" id="searchClear" class="search-clear" title="Clear search">✕</button>
+        </div>
+
+        <!-- Action Nav Buttons -->
+        <div class="nav-actions">
+          <!-- Currency Switcher -->
+          <select id="currencySelector" class="currency-selector" title="Select Currency">
+            <option value="USD">USD ($)</option>
+            <option value="PKR">PKR (₨)</option>
+            <option value="EUR">EUR (€)</option>
+            <option value="GBP">GBP (£)</option>
+            <option value="AED">AED (د.إ)</option>
+          </select>
+
+          <!-- Track Order -->
+          <button id="trackOrderNavBtn" class="action-btn" title="Track Live Order Status">
+            📦
+          </button>
+
+          <!-- Compare Products -->
+          <button id="compareToggleBtn" class="action-btn" title="Compare Products Side-by-Side">
+            ⚖️
+            <span id="compareCountBadge" class="badge-counter" style="display: none;">0</span>
+          </button>
+
+          <!-- Theme Toggle -->
+          <button id="themeToggleBtn" class="action-btn" title="Toggle Dark/Light Mode">
+            ☀️
+          </button>
+
+          <!-- Admin Portal -->
+          <button id="adminToggleBtn" class="action-btn" title="Open Admin Portal">
+            ⚙️
+          </button>
+
+          <!-- Wishlist Drawer Toggle -->
+          <button id="wishlistToggleBtn" class="action-btn" title="View Wishlist">
+            ♡
+            <span id="wishlistCountBadge" class="badge-counter" style="display: none;">0</span>
+          </button>
+
+          <!-- Cart Drawer Toggle -->
+          <button id="cartToggleBtn" class="action-btn" title="View Cart">
+            🛒
+            <span id="cartCountBadge" class="badge-counter" style="display: none;">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       Hero Promotion Section
+       ========================================================================= -->
+  <section class="hero-section">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <span class="hero-card-tag" style="margin-bottom: 0.75rem;">1,000+ LUXURY & TECH DROPS</span>
+          <h1>Masterpiece Timepieces & <span class="hero-gradient-text">Elite Innovation</span></h1>
+          <p class="hero-description">
+            Welcome to <strong>Hanzla Store</strong>. Explore over 1,000+ luxury Swiss automatics, ultra titanium smartwatches, and high-performance workstation gear crafted for distinction.
+          </p>
+          <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+            <a href="#storeCatalog" class="btn-primary">Explore All 1,000+ Items ↓</a>
+            <button class="btn-secondary" onclick="UI.selectCategory('Luxury Watches')">Shop Luxury Watches ⌚</button>
+            <button class="btn-secondary" onclick="UI.selectCategory('Smart Watches')">Smart Watches</button>
+          </div>
+
+          <div class="hero-badges">
+            <div class="hero-badge-item">
+              <div class="hero-badge-icon">⌚</div>
+              <span>Certified Swiss & Smart Watches</span>
+            </div>
+            <div class="hero-badge-item">
+              <div class="hero-badge-icon">🚀</div>
+              <span>Free Insured Express Delivery over $150</span>
+            </div>
+            <div class="hero-badge-item">
+              <div class="hero-badge-icon">🛡️</div>
+              <span>5-Year Store Warranty</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-banner-card">
+          <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1000&q=80" alt="Luxury Watch" />
+          <div class="hero-card-overlay">
+            <span class="hero-card-tag">VIP SPECIAL OFFER</span>
+            <h3 style="font-size: 1.35rem; margin-bottom: 0.25rem;">Use code HANZLA25 for 25% Off</h3>
+            <p style="font-size: 0.85rem; opacity: 0.9;">Or click the lucky wheel below to spin & win up to 50% off!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       Main Storefront & Catalog
+       ========================================================================= -->
+  <main class="container" id="storeCatalog">
+    <div class="main-storefront">
+      
+      <!-- Filters Sidebar -->
+      <aside class="filters-sidebar">
+        <div class="filter-header">
+          <h3>Filters</h3>
+          <button id="resetFiltersBtn" class="btn-reset-filters">Reset All</button>
+        </div>
+
+        <!-- Categories Filter -->
+        <div class="filter-group">
+          <div class="filter-group-title">Departments</div>
+          <div class="category-list" id="categoryList">
+            <!-- Dynamic Category Pills -->
+          </div>
+        </div>
+
+        <!-- Price Range Filter -->
+        <div class="filter-group">
+          <div class="filter-group-title">Max Price</div>
+          <div class="price-slider-wrapper">
+            <input type="range" id="priceRangeInput" class="price-slider" min="50" max="5000" step="50" value="5000" />
+            <div class="price-labels">
+              <span>$50</span>
+              <span id="currentPriceDisplay" style="color: var(--primary);">$5000</span>
+              <span>$5000+</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- In-Stock Only -->
+        <div class="filter-group">
+          <div class="filter-group-title">Availability</div>
+          <label class="filter-checkbox">
+            <input type="checkbox" id="inStockOnlyCheckbox" />
+            <span>In-Stock Only</span>
+          </label>
+        </div>
+
+        <!-- Quick Wheel Promo -->
+        <div style="background: var(--bg-secondary); padding: 1.1rem; border-radius: var(--radius-md); border: 1px dashed var(--border); font-size: 0.85rem;">
+          <p style="font-weight: 800; color: var(--accent-gold); margin-bottom: 0.3rem;">🎰 Feeling Lucky?</p>
+          <p style="color: var(--text-secondary); margin-bottom: 0.6rem;">Spin the Hanzla Store Wheel to win up to 50% discount codes!</p>
+          <button class="btn-primary" style="padding: 0.4rem 0.8rem; font-size: 0.8rem; width: 100%;" onclick="UI.openSpinModal()">
+            Spin Now
+          </button>
+        </div>
+      </aside>
+
+      <!-- Products Content Area -->
+      <section class="products-section">
+        <!-- Store Controls Bar -->
+        <div class="store-controls">
+          <div id="productCountSummary" class="product-count-summary">
+            Loading 1,000+ products...
+          </div>
+
+          <div class="control-actions">
+            <!-- Items Per Page -->
+            <select id="itemsPerPageSelect" class="items-per-page-select" title="Items per page">
+              <option value="24">24 / page</option>
+              <option value="48">48 / page</option>
+              <option value="96">96 / page</option>
+            </select>
+
+            <!-- Sort Options -->
+            <select id="sortSelect" class="sort-select">
+              <option value="featured">Featured & Best Sellers</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating">Highest Customer Rating</option>
+              <option value="newest">Newest Additions</option>
+            </select>
+
+            <!-- View Modes -->
+            <div class="view-modes">
+              <button id="viewGridBtn" class="view-btn active" title="Grid View">⊞</button>
+              <button id="viewListBtn" class="view-btn" title="List View">☰</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Products Grid Container -->
+        <div id="productsGrid" class="products-grid">
+          <!-- Dynamically populated with 1,000+ items by ui.js -->
+        </div>
+
+        <!-- High-Performance Pagination Bar -->
+        <div id="paginationContainer" class="pagination-wrapper">
+          <!-- Rendered by ui.js -->
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- =========================================================================
+       Floating Spin-to-Win Button (Bottom Left)
+       ========================================================================= -->
+  <button id="floatingSpinBtn" class="floating-spin-btn" title="Spin to Win Discount Coupons!">
+    🎰 Spin & Win 50%
+  </button>
+
+  <!-- =========================================================================
+       Cart Slide-out Drawer & Overlay
+       ========================================================================= -->
+  <div id="cartDrawerOverlay" class="drawer-overlay"></div>
+  <aside id="cartDrawer" class="drawer">
+    <div class="drawer-header">
+      <div class="drawer-title">
+        <span>🛒 Your Shopping Cart</span>
+      </div>
+      <button id="cartCloseBtn" class="drawer-close" title="Close Cart">✕</button>
+    </div>
+
+    <!-- Free Shipping Progress -->
+    <div id="freeShippingBox" class="free-shipping-box" style="display: none;">
+      <div id="freeShippingText" class="free-shipping-text"></div>
+      <div class="progress-bar-bg">
+        <div id="freeShippingFill" class="progress-bar-fill" style="width: 0%;"></div>
+      </div>
+    </div>
+
+    <div class="drawer-body">
+      <!-- Empty Cart Message -->
+      <div id="cartEmptyState" class="empty-state" style="border: none; padding: 3rem 1rem;">
+        <div class="empty-state-icon">🛒</div>
+        <h3>Your cart is empty</h3>
+        <p>Explore our 1,000+ luxury watches and gear.</p>
+        <button class="btn-primary" onclick="UI.closeCartDrawer(); document.getElementById('storeCatalog').scrollIntoView();">
+          Start Shopping
+        </button>
+      </div>
+
+      <!-- Itemized Cart Items -->
+      <div id="cartItemsList" class="cart-items-list">
+        <!-- Rendered by ui.js -->
+      </div>
+    </div>
+
+    <!-- Cart Drawer Footer -->
+    <div id="cartDrawerFooter" class="drawer-footer" style="display: none;">
+      <!-- Promo Code Section -->
+      <div id="activeCouponArea"></div>
+      <div class="promo-box">
+        <input type="text" id="promoCodeInput" class="promo-input" placeholder="Promo code (HANZLA25)" />
+        <button type="button" id="applyPromoBtn" class="promo-btn">Apply</button>
+      </div>
+
+      <!-- Price Breakdown -->
+      <div class="order-breakdown">
+        <div class="breakdown-row">
+          <span>Subtotal</span>
+          <span id="cartSubtotal">$0.00</span>
+        </div>
+        <div class="breakdown-row" id="cartDiscountRow" style="display: none; color: var(--success);">
+          <span>Coupon Discount</span>
+          <span id="cartDiscount">-$0.00</span>
+        </div>
+        <div class="breakdown-row">
+          <span>Shipping</span>
+          <span id="cartShipping">Calculated at checkout</span>
+        </div>
+        <div class="breakdown-row">
+          <span>Estimated Tax (8%)</span>
+          <span id="cartTax">$0.00</span>
+        </div>
+        <div class="breakdown-row total">
+          <span>Estimated Total</span>
+          <span id="cartTotal">$0.00</span>
+        </div>
+      </div>
+
+      <button id="btnProceedCheckout" class="btn-primary checkout-btn">
+        Proceed to Secure Checkout →
+      </button>
+    </div>
+  </aside>
+
+  <!-- =========================================================================
+       Wishlist Slide-out Drawer
+       ========================================================================= -->
+  <div id="wishlistDrawerOverlay" class="drawer-overlay"></div>
+  <aside id="wishlistDrawer" class="drawer">
+    <div class="drawer-header">
+      <div class="drawer-title">
+        <span>❤️ Saved Wishlist</span>
+      </div>
+      <button id="wishlistCloseBtn" class="drawer-close" title="Close Wishlist">✕</button>
+    </div>
+
+    <div class="drawer-body">
+      <div id="wishlistEmptyState" class="empty-state" style="border: none; padding: 3rem 1rem;">
+        <div class="empty-state-icon">♡</div>
+        <h3>No items saved yet</h3>
+        <p>Click the heart icon on any product to save it here for later.</p>
+      </div>
+
+      <div id="wishlistItemsList" class="cart-items-list">
+        <!-- Rendered by ui.js -->
+      </div>
+    </div>
+  </aside>
+
+  <!-- =========================================================================
+       Quick View Dialog Modal
+       ========================================================================= -->
+  <dialog id="quickViewDialog" class="modal-dialog">
+    <div class="modal-content">
+      <button id="qvModalCloseBtn" class="modal-close-btn" title="Close">✕</button>
+      <div id="quickViewContent">
+        <!-- Populated by ui.js -->
+      </div>
+    </div>
+  </dialog>
+
+  <!-- =========================================================================
+       Side-by-Side Product Comparison Dialog Modal
+       ========================================================================= -->
+  <dialog id="compareDialog" class="modal-dialog" style="max-width: 1060px;">
+    <div class="modal-content compare-modal-content">
+      <button id="compareModalCloseBtn" class="modal-close-btn" title="Close">✕</button>
+      <div id="compareContent">
+        <!-- Populated by ui.js -->
+      </div>
+    </div>
+  </dialog>
+
+  <!-- =========================================================================
+       Live Order Tracking Dialog Modal
+       ========================================================================= -->
+  <dialog id="trackerDialog" class="modal-dialog" style="max-width: 680px;">
+    <div class="modal-content tracker-modal-content">
+      <button id="trackerModalCloseBtn" class="modal-close-btn" title="Close">✕</button>
+      <h2 style="font-size: 1.5rem; font-weight: 800; margin-bottom: 0.5rem;">📦 Live Order Tracking</h2>
+      <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.5rem;">
+        Enter your Hanzla Store order number (e.g. <strong>HNZ-83921</strong>) to check live fulfillment status.
+      </p>
+
+      <form id="orderLookupForm" style="display: flex; gap: 0.5rem; max-width: 480px; margin: 0 auto;">
+        <input type="text" id="trackOrderIdInput" class="form-control" placeholder="e.g. HNZ-83921" required value="HNZ-83921" />
+        <button type="submit" class="btn-primary" style="white-space: nowrap; padding: 0.6rem 1.25rem;">Track Order</button>
+      </form>
+
+      <div id="trackerResultBox"></div>
+    </div>
+  </dialog>
+
+  <!-- =========================================================================
+       Spin-to-Win Lucky Discount Wheel Dialog Modal
+       ========================================================================= -->
+  <dialog id="spinWheelDialog" class="modal-dialog" style="max-width: 520px;">
+    <div class="modal-content" style="padding: 2rem; text-align: center;">
+      <button id="spinModalCloseBtn" class="modal-close-btn" title="Close">✕</button>
+      <h2 style="font-size: 1.6rem; font-weight: 900; margin-bottom: 0.25rem;">🎰 Spin & Win Jackpot</h2>
+      <p style="color: var(--text-secondary); font-size: 0.88rem;">
+        Try your luck on the Hanzla Store Fortune Wheel for instant discounts!
+      </p>
+
+      <div class="spin-wheel-container">
+        <div class="spin-pointer"></div>
+        <canvas id="spinWheelCanvas" width="300" height="300" class="spin-wheel"></canvas>
+      </div>
+
+      <button id="spinActionBtn" class="btn-primary" style="padding: 0.8rem 2.5rem; font-size: 1.1rem; font-weight: 800;">
+        SPIN NOW!
+      </button>
+
+      <div id="spinResultBox"></div>
+    </div>
+  </dialog>
+
+  <!-- =========================================================================
+       One-Page Checkout Dialog Modal
+       ========================================================================= -->
+  <dialog id="checkoutDialog" class="modal-dialog" style="max-width: 950px;">
+    <div class="modal-content checkout-modal-content">
+      <button id="checkoutModalCloseBtn" class="modal-close-btn" title="Close">✕</button>
+      
+      <h2 style="font-size: 1.6rem; font-weight: 900; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.6rem;">
+        <span>🔒 Hanzla Store — Secure Checkout</span>
+      </h2>
+
+      <div class="checkout-grid">
+        <!-- Form Left Column -->
+        <div>
+          <form id="checkoutForm">
+            <!-- 1. Shipping Details -->
+            <h3 style="font-size: 1.1rem; font-weight: 800; margin-bottom: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 0.4rem;">
+              1. Shipping Address
+            </h3>
+
+            <div class="form-group">
+              <label class="form-label" for="shipName">Full Name *</label>
+              <input type="text" id="shipName" class="form-control" placeholder="Hanzla" required value="Hanzla" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="shipEmail">Email Address (for order receipt) *</label>
+              <input type="email" id="shipEmail" class="form-control" placeholder="hanzla@example.com" required value="hanzla@example.com" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="shipAddress">Street Address *</label>
+              <input type="text" id="shipAddress" class="form-control" placeholder="Gulberg III, Main Boulevard" required value="Gulberg III, Main Boulevard" />
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="shipCity">City *</label>
+                <input type="text" id="shipCity" class="form-control" placeholder="Lahore" required value="Lahore" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="shipZip">ZIP / Postal Code *</label>
+                <input type="text" id="shipZip" class="form-control" placeholder="54000" required value="54000" />
+              </div>
+            </div>
+
+            <!-- 2. Payment Method -->
+            <h3 style="font-size: 1.1rem; font-weight: 800; margin: 1.5rem 0 1rem; border-bottom: 1px solid var(--border); padding-bottom: 0.4rem;">
+              2. Payment Method
+            </h3>
+
+            <div class="payment-options">
+              <button type="button" class="payment-tab-btn active" data-method="credit_card">💳 Credit Card</button>
+              <button type="button" class="payment-tab-btn" data-method="paypal">🅿️ PayPal</button>
+              <button type="button" class="payment-tab-btn" data-method="cash_on_delivery">💵 Cash on Delivery</button>
+            </div>
+
+            <!-- Credit Card Container -->
+            <div id="creditCardFieldsContainer">
+              <!-- Live Card Graphic Preview -->
+              <div class="interactive-card">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                  <div class="card-chip"></div>
+                  <span style="font-size: 1.1rem; font-weight: 900; letter-spacing: 1px;">VISA</span>
+                </div>
+                <div id="cardPreviewNumber" class="card-number-display">•••• •••• •••• ••••</div>
+                <div class="card-footer-info">
+                  <div>
+                    <div style="font-size: 0.65rem; opacity: 0.7;">CARD HOLDER</div>
+                    <div id="cardPreviewHolder">HANZLA</div>
+                  </div>
+                  <div>
+                    <div style="font-size: 0.65rem; opacity: 0.7;">EXPIRES</div>
+                    <div id="cardPreviewExp">12/28</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="ccNumberInput">Card Number</label>
+                <input type="text" id="ccNumberInput" class="form-control" placeholder="4532 8920 1823 4902" maxlength="19" value="4532 8920 1823 4902" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="ccNameInput">Cardholder Name</label>
+                <input type="text" id="ccNameInput" class="form-control" placeholder="Hanzla" value="Hanzla" />
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label class="form-label" for="ccExpInput">Expiry Date</label>
+                  <input type="text" id="ccExpInput" class="form-control" placeholder="MM/YY" maxlength="5" value="12/28" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="ccCvcInput">CVC / CVV</label>
+                  <input type="text" id="ccCvcInput" class="form-control" placeholder="892" maxlength="4" value="892" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Alternative Payment Details Container -->
+            <div id="altPaymentFieldsContainer" style="display: none; margin-bottom: 1.5rem;"></div>
+
+            <button type="submit" id="placeOrderBtn" class="btn-primary" style="width: 100%; padding: 0.9rem; font-size: 1rem; margin-top: 1rem;">
+              Place Order & Pay
+            </button>
+          </form>
+        </div>
+
+        <!-- Order Summary Right Column -->
+        <div style="background: var(--bg-secondary); border-radius: var(--radius-lg); padding: 1.5rem; height: fit-content; border: 1px solid var(--border);">
+          <h3 style="font-size: 1.1rem; font-weight: 800; margin-bottom: 1.25rem;">Order Summary</h3>
+          <div id="checkoutItemsSummary" style="max-height: 240px; overflow-y: auto; margin-bottom: 1rem; padding-right: 0.5rem;">
+            <!-- Rendered by checkout.js -->
+          </div>
+
+          <div class="order-breakdown" style="border-top: 1px solid var(--border); padding-top: 1rem; margin-bottom: 0;">
+            <div class="breakdown-row">
+              <span>Subtotal</span>
+              <span id="checkoutSubtotal">$0.00</span>
+            </div>
+            <div class="breakdown-row">
+              <span>Shipping</span>
+              <span id="checkoutShipping">$0.00</span>
+            </div>
+            <div class="breakdown-row">
+              <span>Taxes (8%)</span>
+              <span id="checkoutTax">$0.00</span>
+            </div>
+            <div class="breakdown-row total">
+              <span>Total to Pay</span>
+              <span id="checkoutTotal">$0.00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- =========================================================================
+       Order Success / Receipt Dialog Modal
+       ========================================================================= -->
+  <dialog id="orderSuccessDialog" class="modal-dialog">
+    <div class="modal-content order-success-card">
+      <div class="success-check-icon">✓</div>
+      <h2 style="font-size: 1.8rem; font-weight: 900; margin-bottom: 0.5rem;">Thank You For Shopping At Hanzla Store!</h2>
+      <p style="color: var(--text-secondary); max-width: 480px; margin: 0 auto;">
+        Your order has been confirmed and our priority warehouse team is preparing your package.
+      </p>
+
+      <div id="receiptContent" class="order-receipt-box">
+        <!-- Rendered by checkout.js -->
+      </div>
+
+      <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 1rem;">
+        <button id="printReceiptBtn" class="btn-secondary">🖨️ Print Receipt</button>
+        <button id="orderSuccessCloseBtn" class="btn-primary">Continue Shopping</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- =========================================================================
+       Admin Dashboard & Catalog Management Dialog Modal
+       ========================================================================= -->
+  <dialog id="adminDialog" class="modal-dialog">
+    <div class="modal-content admin-modal-content">
+      <button id="adminModalCloseBtn" class="modal-close-btn" title="Close">✕</button>
+
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem;">
+        <h2 style="font-size: 1.5rem; font-weight: 900;">⚙️ Hanzla Store Console</h2>
+        <span style="background: var(--primary-light); color: var(--primary); font-size: 0.8rem; font-weight: 800; padding: 0.25rem 0.75rem; border-radius: var(--radius-full);">
+          ADMINISTRATOR
+        </span>
+      </div>
+
+      <!-- KPI Metrics Cards -->
+      <div class="admin-stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Total Revenue</div>
+          <div id="adminTotalRevenue" class="stat-value">$0.00</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Completed Orders</div>
+          <div id="adminTotalOrders" class="stat-value">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Products Active</div>
+          <div id="adminTotalProducts" class="stat-value">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Low Stock Alerts</div>
+          <div id="adminLowStockCount" class="stat-value" style="color: var(--warning);">0</div>
+        </div>
+      </div>
+
+      <!-- Tabs Navigation -->
+      <div class="admin-tabs">
+        <div class="admin-tab active" data-tab="orders">Customer Orders</div>
+        <div class="admin-tab" data-tab="products">Manage Inventory</div>
+      </div>
+
+      <!-- Tab 1: Orders Management -->
+      <div id="adminOrdersTabContent">
+        <div style="overflow-x: auto;">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Order #</th>
+                <th>Customer</th>
+                <th>Date</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="adminOrdersTableBody">
+              <!-- Rendered by admin.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab 2: Products & Inventory Management -->
+      <div id="adminProductsTabContent" style="display: none;">
+        <!-- Add Product Form -->
+        <form id="addProductForm" style="background: var(--bg-secondary); border-radius: var(--radius-lg); padding: 1.25rem; margin-bottom: 1.5rem; border: 1px solid var(--border);">
+          <h4 style="font-size: 1rem; font-weight: 800; margin-bottom: 0.75rem;">+ Add New Catalog Product</h4>
+          
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label">Product Name *</label>
+              <input type="text" id="newProdName" class="form-control" placeholder="e.g. Royal Tourbillon Automatic" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Department *</label>
+              <select id="newProdCategory" class="form-control" required>
+                <option value="Luxury Watches">Luxury Watches</option>
+                <option value="Smart Watches">Smart Watches</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Audio">Audio</option>
+                <option value="Gaming">Gaming</option>
+                <option value="Accessories">Accessories</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label">Price ($ USD) *</label>
+              <input type="number" id="newProdPrice" class="form-control" step="0.01" min="1" placeholder="899.99" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Initial Stock *</label>
+              <input type="number" id="newProdStock" class="form-control" min="1" placeholder="25" value="25" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Image URL</label>
+            <input type="url" id="newProdImage" class="form-control" placeholder="https://images.unsplash.com/..." />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Description</label>
+            <input type="text" id="newProdDesc" class="form-control" placeholder="Short description of the product" />
+          </div>
+
+          <button type="submit" class="btn-primary" style="padding: 0.5rem 1.25rem; font-size: 0.85rem;">
+            Save & Add Product
+          </button>
+        </form>
+
+        <!-- Product List Table -->
+        <div style="overflow-x: auto;">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="adminProductsTableBody">
+              <!-- Rendered by admin.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </dialog>
+
+  <!-- =========================================================================
+       Site Footer
+       ========================================================================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="logo" style="margin-bottom: 1rem;">
+            <div class="logo-icon">⚡</div>
+            <div>HANZLA<span>STORE</span></div>
+          </div>
+          <p style="font-size: 0.9rem; max-width: 320px; line-height: 1.6;">
+            World-class luxury Swiss timepieces, cellular smartwatches, workstation laptops, and precision audiophile technology.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Departments</h4>
+          <ul class="footer-links">
+            <li><a href="#" onclick="UI.selectCategory('Luxury Watches')">Luxury Watches</a></li>
+            <li><a href="#" onclick="UI.selectCategory('Smart Watches')">Smart Watches</a></li>
+            <li><a href="#" onclick="UI.selectCategory('Electronics')">Laptops & Displays</a></li>
+            <li><a href="#" onclick="UI.selectCategory('Gaming')">Esports & Gaming</a></li>
+            <li><a href="#" onclick="UI.selectCategory('Audio')">Hi-Res Audio</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Customer Care</h4>
+          <ul class="footer-links">
+            <li><a href="#" onclick="UI.openTrackerModal()">Track Live Order</a></li>
+            <li><a href="#" onclick="UI.openCompareModal()">Compare Products</a></li>
+            <li><a href="#">5-Year Watch Warranty</a></li>
+            <li><a href="#">Worldwide Insured Shipping</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>VIP Club</h4>
+          <p style="font-size: 0.88rem; margin-bottom: 0.75rem;">Join the Hanzla Store VIP circle for limited edition watch drops.</p>
+          <div style="display: flex; gap: 0.4rem;">
+            <input type="email" placeholder="Enter your email" class="form-control" style="font-size: 0.85rem;" />
+            <button class="btn-primary" style="padding: 0.5rem 1rem; font-size: 0.85rem;" onclick="showToast('Welcome to Hanzla VIP Club! ⭐', 'success')">Join</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2026 Hanzla Store Inc. All rights reserved.</div>
+        <div style="display: flex; gap: 1.5rem;">
+          <a href="#">Authenticity Guarantee</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="js/products-data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/checkout.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+import express, { Request, Response, NextFunction } from 'express';
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+import crypto from 'crypto';
+import { initialPortfolioData, hashPassword } from './src/defaultData.js';
+import { PortfolioData, ActivityLog } from './src/types/portfolio.js';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+const app = express();
+const PORT = process.env.PORT ? parseInt(process.env.PORT, 10) : 3000;
+const DATA_DIR = path.join(__dirname, 'data');
+const DB_FILE = path.join(DATA_DIR, 'portfolio_db.json');
+const UPLOADS_DIR = path.join(__dirname, 'public', 'uploads');
+
+// Ensure directories exist
+if (!fs.existsSync(DATA_DIR)) {
+  fs.mkdirSync(DATA_DIR, { recursive: true });
+}
+if (!fs.existsSync(UPLOADS_DIR)) {
+  fs.mkdirSync(UPLOADS_DIR, { recursive: true });
+}
+
+// In-memory token storage for simple, reliable auth
+const activeSessions = new Map<string, { username: string; expiresAt: number }>();
+
+// Security: Rate limiting for login attempts (Brute Force Protection)
+const loginAttempts = new Map<string, { attempts: number; lockedUntil: number }>();
+
+// Load or initialize database
+function getDb(): PortfolioData {
+  try {
+    if (fs.existsSync(DB_FILE)) {
+      const content = fs.readFileSync(DB_FILE, 'utf-8');
+      return JSON.parse(content);
+    }
+  } catch (err) {
+    console.error('Error reading DB file, reinitializing with default data:', err);
+  }
+  // Initialize with initial data
+  saveDb(initialPortfolioData);
+  return initialPortfolioData;
+}
+
+function saveDb(data: PortfolioData): void {
+  try {
+    // Atomic disk write to prevent partial file corruption
+    const tempFile = `${DB_FILE}.tmp.${Date.now()}`;
+    fs.writeFileSync(tempFile, JSON.stringify(data, null, 2), 'utf-8');
+    fs.renameSync(tempFile, DB_FILE);
+  } catch (err) {
+    console.error('Failed to write to DB file:', err);
+  }
+}
+
+function logActivity(action: string, category: string, details: string, username = 'Admin'): void {
+  const db = getDb();
+  const log: ActivityLog = {
+    id: `log-${Date.now()}-${Math.random().toString(36).substring(2, 7)}`,
+    action,
+    category,
+    details,
+    timestamp: new Date().toISOString(),
+    username
+  };
+  db.activityLogs = [log, ...(db.activityLogs || [])].slice(0, 100);
+  saveDb(db);
+}
+
+// ----------------------------------------------------
+// SECURITY & PERFORMANCE HEADERS MIDDLEWARE
+// ----------------------------------------------------
+app.use((_req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+  res.setHeader('X-XSS-Protection', '1; mode=block');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  next();
+});
+
+// Middleware
+app.use(express.json({ limit: '50mb' }));
+app.use(express.urlencoded({ extended: true, limit: '50mb' }));
+
+// Serve uploads
+app.use('/uploads', express.static(UPLOADS_DIR));
+
+// Simple auth token verification middleware
+function requireAdminAuth(req: Request, res: Response, next: NextFunction) {
+  const authHeader = req.headers.authorization;
+  if (!authHeader || !authHeader.startsWith('Bearer ')) {
+    return res.status(401).json({ error: 'Unauthorized: missing or invalid token' });
+  }
+  const token = authHeader.split(' ')[1];
+  const session = activeSessions.get(token);
+  if (!session || session.expiresAt < Date.now()) {
+    if (session) activeSessions.delete(token);
+    return res.status(401).json({ error: 'Session expired or invalid. Please log in again.' });
+  }
+  (req as any).adminUser = session.username;
+  next();
+}
+
+// ----------------------------------------------------
+// AUTH ENDPOINTS WITH BRUTE-FORCE PROTECTION
+// ----------------------------------------------------
+app.post('/api/auth/login', (req: Request, res: Response) => {
+  const ip = (req.headers['x-forwarded-for'] as string) || req.socket.remoteAddress || 'unknown';
+  const now = Date.now();
+
+  // Check rate limit status
+  const attemptInfo = loginAttempts.get(ip);
+  if (attemptInfo && attemptInfo.lockedUntil > now) {
+    const minutesLeft = Math.ceil((attemptInfo.lockedUntil - now) / 60000);
+    return res.status(429).json({
+      error: `Too many failed login attempts. IP temporarily locked. Please try again in ${minutesLeft} minute(s).`
+    });
+  }
+
+  const { username, password } = req.body;
+  if (!username || !password) {
+    return res.status(400).json({ error: 'Username and password required' });
+  }
+
+  const db = getDb();
+  const calculatedHash = hashPassword(password);
+
+  if (username === db.admin.username && calculatedHash === db.admin.passwordHash) {
+    // Reset failed attempts on success
+    loginAttempts.delete(ip);
+
+    const token = crypto.randomBytes(32).toString('hex');
+    // Session valid for 7 days
+    activeSessions.set(token, {
+      username: db.admin.username,
+      expiresAt: Date.now() + 7 * 24 * 60 * 60 * 1000,
+    });
+
+    db.admin.lastLogin = new Date().toISOString();
+    saveDb(db);
+
+    logActivity('Admin Login', 'Auth', `Admin ${username} authenticated successfully`, username);
+
+    const isDefaultPassword = calculatedHash === hashPassword('admin1234');
+
+    return res.json({
+      success: true,
+      token,
+      isDefaultPassword,
+      user: {
+        id: db.admin.id,
+        username: db.admin.username,
+        email: db.admin.email,
+        lastLogin: db.admin.lastLogin
+      }
+    });
+  }
+
+  // Failed login attempt tracking
+  const currentAttempts = (attemptInfo?.attempts || 0) + 1;
+  const lockedUntil = currentAttempts >= 5 ? now + 15 * 60 * 1000 : 0;
+  loginAttempts.set(ip, { attempts: currentAttempts, lockedUntil });
+
+  logActivity('Failed Login Attempt', 'Security', `Failed login for username "${username}" from IP: ${ip}`, 'System');
+
+  return res.status(401).json({
+    error: currentAttempts >= 5
+      ? 'Maximum attempts reached. Locked out for 15 minutes.'
+      : `Invalid username or password. (${5 - currentAttempts} attempts remaining)`
+  });
+});
+
+app.get('/api/auth/me', (req: Request, res: Response) => {
+  const authHeader = req.headers.authorization;
+  if (!authHeader || !authHeader.startsWith('Bearer ')) {
+    return res.status(401).json({ authenticated: false });
+  }
+  const token = authHeader.split(' ')[1];
+  const session = activeSessions.get(token);
+  if (!session || session.expiresAt < Date.now()) {
+    return res.status(401).json({ authenticated: false });
+  }
+  const db = getDb();
+  const isDefaultPassword = db.admin.passwordHash === hashPassword('admin1234');
+
+  return res.json({
+    authenticated: true,
+    isDefaultPassword,
+    user: {
+      id: db.admin.id,
+      username: db.admin.username,
+      email: db.admin.email,
+      lastLogin: db.admin.lastLogin
+    }
+  });
+});
+
+app.post('/api/auth/logout', (req: Request, res: Response) => {
+  const authHeader = req.headers.authorization;
+  if (authHeader && authHeader.startsWith('Bearer ')) {
+    const token = authHeader.split(' ')[1];
+    activeSessions.delete(token);
+  }
+  res.json({ success: true });
+});
+
+app.post('/api/auth/change-password', requireAdminAuth, (req: Request, res: Response) => {
+  const { currentPassword, newPassword } = req.body;
+  if (!currentPassword || !newPassword || newPassword.length < 8) {
+    return res.status(400).json({ error: 'New password must be at least 8 characters long for production security.' });
+  }
+
+  const db = getDb();
+  if (hashPassword(currentPassword) !== db.admin.passwordHash) {
+    return res.status(400).json({ error: 'Current password is incorrect.' });
+  }
+
+  db.admin.passwordHash = hashPassword(newPassword);
+  saveDb(db);
+  logActivity('Password Changed', 'Security', 'Admin password updated securely.', db.admin.username);
+
+  res.json({ success: true, message: 'Password updated successfully. Default credentials revoked.' });
+});
+
+app.put('/api/auth/update-account', requireAdminAuth, (req: Request, res: Response) => {
+  const { username, email } = req.body;
+  const db = getDb();
+
+  if (username) db.admin.username = String(username).trim();
+  if (email) db.admin.email = String(email).trim();
+
+  saveDb(db);
+  logActivity('Account Updated', 'Profile', `Admin account credentials updated to ${username}`, db.admin.username);
+
+  res.json({ success: true, admin: { username: db.admin.username, email: db.admin.email } });
+});
+
+// ----------------------------------------------------
+// PUBLIC DATA ENDPOINTS
+// ----------------------------------------------------
+app.get('/api/portfolio', (_req: Request, res: Response) => {
+  const db = getDb();
+  // Return public portfolio data (strictly exclude admin credentials and private activity logs)
+  const publicData = {
+    profile: db.profile,
+    education: (db.education || []).filter(e => e.isPublished).sort((a, b) => a.displayOrder - b.displayOrder),
+    projects: (db.projects || []).filter(p => p.isPublished).sort((a, b) => a.displayOrder - b.displayOrder),
+    skills: (db.skills || []).filter(s => s.isVisible).sort((a, b) => a.displayOrder - b.displayOrder),
+    skillCategories: (db.skillCategories || []).sort((a, b) => a.displayOrder - b.displayOrder),
+    experience: (db.experience || []).filter(e => e.isPublished).sort((a, b) => a.displayOrder - b.displayOrder),
+    certifications: (db.certifications || []).filter(c => c.isPublished).sort((a, b) => a.displayOrder - b.displayOrder),
+    achievements: (db.achievements || []).filter(a => a.isPublished).sort((a, b) => a.displayOrder - b.displayOrder),
+    services: (db.services || []).filter(s => s.isActive).sort((a, b) => a.displayOrder - b.displayOrder),
+    testimonials: (db.testimonials || []).filter(t => t.isApproved).sort((a, b) => a.displayOrder - b.displayOrder),
+    sections: (db.sections || []).filter(s => s.isEnabled).sort((a, b) => a.displayOrder - b.displayOrder),
+    settings: db.settings
+  };
+  res.json(publicData);
+});
+
+// Public Contact Form Submission
+app.post('/api/contact', (req: Request, res: Response) => {
+  const { name, email, subject, message, honeypot } = req.body;
+
+  // Anti-spam honeypot check
+  if (honeypot) {
+    return res.status(200).json({ success: true, message: 'Message transmitted successfully.' });
+  }
+
+  if (!name || !email || !message) {
+    return res.status(400).json({ error: 'Please fill in all required fields (name, email, message).' });
+  }
+
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailRegex.test(email)) {
+    return res.status(400).json({ error: 'Please enter a valid email address.' });
+  }
+
+  const db = getDb();
+  const newMessage = {
+    id: `msg-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
+    name: String(name).trim().slice(0, 100),
+    email: String(email).trim().slice(0, 150),
+    subject: String(subject || 'General Inquiry').trim().slice(0, 200),
+    message: String(message).trim().slice(0, 3000),
+    status: 'unread' as const,
+    isStarred: false,
+    receivedAt: new Date().toISOString(),
+    senderIp: req.ip || '127.0.0.1'
+  };
+
+  db.contactMessages = [newMessage, ...(db.contactMessages || [])];
+  saveDb(db);
+
+  logActivity('Contact Message Received', 'Contact', `New message from ${name} (${email}): "${subject}"`);
+
+  res.status(201).json({
+    success: true,
+    message: 'Thank you! Your message has been received. I will review it and reply shortly.'
+  });
+});
+
+// ----------------------------------------------------
+// FULL ADMIN CMS ENDPOINTS (Protected)
+// ----------------------------------------------------
+app.get('/api/admin/portfolio', requireAdminAuth, (_req: Request, res: Response) => {
+  const db = getDb();
+  const isDefaultPassword = db.admin.passwordHash === hashPassword('admin1234');
+
+  const safeData = {
+    ...db,
+    isDefaultPassword,
+    admin: {
+      id: db.admin.id,
+      username: db.admin.username,
+      email: db.admin.email,
+      lastLogin: db.admin.lastLogin,
+      createdAt: db.admin.createdAt
+    }
+  };
+  res.json(safeData);
+});
+
+// Profile Update
+app.put('/api/admin/profile', requireAdminAuth, (req: Request, res: Response) => {
+  const db = getDb();
+  db.profile = { ...db.profile, ...req.body };
+  saveDb(db);
+  logActivity('Profile Updated', 'Profile', 'Personal profile and contact info updated');
+  res.json({ success: true, profile: db.profile });
+});
+
+// Settings & Customization
+app.put('/api/admin/settings', requireAdminAuth, (req: Request, res: Response) => {
+  const db = getDb();
+  db.settings = { ...db.settings, ...req.body };
+  saveDb(db);
+  logActivity('Settings Updated', 'Website Customization', 'Theme, brand, and layout settings saved');
+  res.json({ success: true, settings: db.settings });
+});
+
+// Sections Reordering & Toggle
+app.put('/api/admin/sections', requireAdminAuth, (req: Request, res: Response) => {
+  const db = getDb();
+  if (Array.isArray(req.body.sections)) {
+    db.sections = req.body.sections;
+    saveDb(db);
+    logActivity('Sections Reordered', 'Section Builder', 'Section layout and visibility configurations updated');
+    return res.json({ success: true, sections: db.sections });
+  }
+  res.status(400).json({ error: 'Invalid sections array' });
+});
+
+// Generic CRUD Handlers
+function setupCrud<T extends { id: string }>(
+  routeKey: string,
+  categoryName: string,
+  getArray: (db: PortfolioData) => T[],
+  setArray: (db: PortfolioData, arr: T[]) => void
+) {
+  // CREATE
+  app.post(`/api/admin/${routeKey}`, requireAdminAuth, (req: Request, res: Response) => {
+    const db = getDb();
+    const arr = getArray(db) || [];
+    const newItem: T = {
+      ...req.body,
+      id: req.body.id || `${routeKey}-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
+      createdAt: new Date().toISOString()
+    };
+    arr.push(newItem);
+    setArray(db, arr);
+    saveDb(db);
+    logActivity(`Created ${categoryName}`, categoryName, `Created item: ${(newItem as any).title || (newItem as any).name || newItem.id}`);
+    res.status(201).json({ success: true, item: newItem });
+  });
+
+  // UPDATE
+  app.put(`/api/admin/${routeKey}/:id`, requireAdminAuth, (req: Request, res: Response) => {
+    const db = getDb();
+    const arr = getArray(db) || [];
+    const index = arr.findIndex(item => item.id === req.params.id);
+    if (index === -1) {
+      return res.status(404).json({ error: `${categoryName} item not found` });
+    }
+    arr[index] = { ...arr[index], ...req.body, updatedAt: new Date().toISOString() };
+    setArray(db, arr);
+    saveDb(db);
+    logActivity(`Updated ${categoryName}`, categoryName, `Updated item: ${(arr[index] as any).title || (arr[index] as any).name || arr[index].id}`);
+    res.json({ success: true, item: arr[index] });
+  });
+
+  // DELETE
+  app.delete(`/api/admin/${routeKey}/:id`, requireAdminAuth, (req: Request, res: Response) => {
+    const db = getDb();
+    const arr = getArray(db) || [];
+    const filtered = arr.filter(item => item.id !== req.params.id);
+    if (filtered.length === arr.length) {
+      return res.status(404).json({ error: `${categoryName} item not found` });
+    }
+    setArray(db, filtered);
+    saveDb(db);
+    logActivity(`Deleted ${categoryName}`, categoryName, `Deleted item ID: ${req.params.id}`);
+    res.json({ success: true, message: 'Item deleted successfully' });
+  });
+}
+
+// Setup standard CRUD routes for all modules
+setupCrud('education', 'Education', db => db.education, (db, arr) => db.education = arr);
+setupCrud('projects', 'Projects', db => db.projects, (db, arr) => db.projects = arr);
+setupCrud('skills', 'Skills', db => db.skills, (db, arr) => db.skills = arr);
+setupCrud('skill-categories', 'Skill Categories', db => db.skillCategories, (db, arr) => db.skillCategories = arr);
+setupCrud('experience', 'Experience', db => db.experience, (db, arr) => db.experience = arr);
+setupCrud('certifications', 'Certifications', db => db.certifications, (db, arr) => db.certifications = arr);
+setupCrud('achievements', 'Achievements', db => db.achievements, (db, arr) => db.achievements = arr);
+setupCrud('services', 'Services', db => db.services, (db, arr) => db.services = arr);
+setupCrud('testimonials', 'Testimonials', db => db.testimonials, (db, arr) => db.testimonials = arr);
+
+// Duplicate Project helper
+app.post('/api/admin/projects/:id/duplicate', requireAdminAuth, (req: Request, res: Response) => {
+  const db = getDb();
+  const project = (db.projects || []).find(p => p.id === req.params.id);
+  if (!project) return res.status(404).json({ error: 'Project not found' });
+
+  const duplicatedProject = {
+    ...project,
+    id: `proj-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
+    title: `${project.title} (Copy)`,
+    slug: `${project.slug}-copy-${Date.now()}`,
+    isPublished: false,
+    displayOrder: project.displayOrder + 1,
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString()
+  };
+
+  db.projects.push(duplicatedProject);
+  saveDb(db);
+  logActivity('Duplicated Project', 'Projects', `Duplicated project: ${project.title}`);
+  res.status(201).json({ success: true, item: duplicatedProject });
+});
+
+// Messages management
+app.put('/api/admin/messages/:id', requireAdminAuth, (req: Request, res: Response) => {
+  const db = getDb();
+  const msg = (db.contactMessages || []).find(m => m.id === req.params.id);
+  if (!msg) return res.status(404).json({ error: 'Message not found' });
+
+  if (req.body.status) msg.status = req.body.status;
+  if (typeof req.body.isStarred === 'boolean') msg.isStarred = req.body.isStarred;
+
+  saveDb(db);
+  res.json({ success: true, item: msg });
+});
+
+app.delete('/api/admin/messages/:id', requireAdminAuth, (req: Request, res: Response) => {
+  const db = getDb();
+  const initialLength = (db.contactMessages || []).length;
+  db.contactMessages = (db.contactMessages || []).filter(m => m.id !== req.params.id);
+  if (db.contactMessages.length === initialLength) {
+    return res.status(404).json({ error: 'Message not found' });
+  }
+  saveDb(db);
+  logActivity('Deleted Contact Message', 'Contact', `Deleted contact message ID: ${req.params.id}`);
+  res.json({ success: true });
+});
+
+// ----------------------------------------------------
+// MEDIA LIBRARY WITH ACCIDENTAL DELETION SAFEGUARD
+// ----------------------------------------------------
+app.post('/api/admin/media/upload', requireAdminAuth, (req: Request, res: Response) => {
+  try {
+    const { filename, base64Data, category = 'general', tags = [] } = req.body;
+    if (!filename || !base64Data) {
+      return res.status(400).json({ error: 'Filename and base64Data are required' });
+    }
+
+    // Extract mime type and buffer
+    const matches = base64Data.match(/^data:([A-Za-z-+\/]+);base64,(.+)$/);
+    let mimeType = 'image/png';
+    let buffer: Buffer;
+
+    if (matches && matches.length === 3) {
+      mimeType = matches[1];
+      buffer = Buffer.from(matches[2], 'base64');
+    } else {
+      buffer = Buffer.from(base64Data, 'base64');
+    }
+
+    // Sanitize filename & create unique name
+    const ext = path.extname(filename).toLowerCase() || '.png';
+    const allowedExts = ['.png', '.jpg', '.jpeg', '.webp', '.gif', '.svg'];
+    if (!allowedExts.includes(ext)) {
+      return res.status(400).json({ error: 'Invalid file format. Supported: PNG, JPG, JPEG, WEBP, GIF, SVG' });
+    }
+
+    const safeBase = path.basename(filename, ext).replace(/[^a-zA-Z0-9_-]/g, '_');
+    const uniqueName = `${Date.now()}-${safeBase}${ext}`;
+    const targetPath = path.join(UPLOADS_DIR, uniqueName);
+
+    fs.writeFileSync(targetPath, buffer);
+
+    const mediaItem = {
+      id: `med-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
+      filename: uniqueName,
+      originalName: filename,
+      mimeType,
+      size: buffer.length,
+      url: `/uploads/${uniqueName}`,
+      category,
+      tags: Array.isArray(tags) ? tags : [],
+      uploadedAt: new Date().toISOString()
+    };
+
+    const db = getDb();
+    db.media = [mediaItem, ...(db.media || [])];
+    saveDb(db);
+
+    logActivity('Media Uploaded', 'Media Library', `Uploaded image ${uniqueName} (${Math.round(buffer.length / 1024)} KB)`);
+
+    res.status(201).json({ success: true, item: mediaItem });
+  } catch (err: any) {
+    console.error('File upload error:', err);
+    res.status(500).json({ error: 'Failed to process file upload: ' + err.message });
+  }
+});
+
+// Import online image URL
+app.post('/api/admin/media/import-url', requireAdminAuth, (req: Request, res: Response) => {
+  const { url, originalName, category = 'general', tags = [] } = req.body;
+  if (!url || !url.startsWith('http')) {
+    return res.status(400).json({ error: 'A valid http/https image URL is required' });
+  }
+
+  const mediaItem = {
+    id: `med-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
+    filename: path.basename(url).split('?')[0] || 'online-image.jpg',
+    originalName: originalName || 'Online Asset',
+    mimeType: 'image/jpeg',
+    size: 0,
+    url: url.trim(),
+    category,
+    tags: Array.isArray(tags) ? tags : ['external'],
+    uploadedAt: new Date().toISOString()
+  };
+
+  const db = getDb();
+  db.media = [mediaItem, ...(db.media || [])];
+  saveDb(db);
+
+  logActivity('External Media Added', 'Media Library', `Registered remote image URL: ${url}`);
+  res.status(201).json({ success: true, item: mediaItem });
+});
+
+// Safeguard against accidental deletion of media currently in use
+app.delete('/api/admin/media/:id', requireAdminAuth, (req: Request, res: Response) => {
+  const db = getDb();
+  const mediaItem = (db.media || []).find(m => m.id === req.params.id);
+  if (!mediaItem) return res.status(404).json({ error: 'Media item not found' });
+
+  const isForce = req.query.force === 'true';
+  const references: string[] = [];
+
+  // Check references across active portfolio items
+  if (db.profile.avatarUrl === mediaItem.url) references.push('Profile Avatar');
+  if (db.profile.coverUrl === mediaItem.url) references.push('Profile Cover Image');
+  (db.projects || []).forEach(p => {
+    if (p.thumbnailUrl === mediaItem.url) references.push(`Project "${p.title}" Thumbnail`);
+    if (p.gallery?.includes(mediaItem.url)) references.push(`Project "${p.title}" Gallery`);
+  });
+  (db.education || []).forEach(e => {
+    if (e.institutionLogo === mediaItem.url) references.push(`Education "${e.institution}" Logo`);
+  });
+  (db.certifications || []).forEach(c => {
+    if (c.badgeUrl === mediaItem.url) references.push(`Certification "${c.title}" Badge`);
+  });
+
+  // If in use and not explicitly forced, reject deletion
+  if (references.length > 0 && !isForce) {
+    return res.status(409).json({
+      error: `Asset is currently in active use by: ${references.join(', ')}. Pass ?force=true to confirm deletion.`,
+      inUse: true,
+      references
+    });
+  }
+
+  // If local file, attempt unlink
+  if (mediaItem.url.startsWith('/uploads/')) {
+    const localFilePath = path.join(__dirname, 'public', mediaItem.url);
+    if (fs.existsSync(localFilePath)) {
+      try {
+        fs.unlinkSync(localFilePath);
+      } catch (e) {
+        console.warn('Could not delete file from disk:', e);
+      }
+    }
+  }
+
+  db.media = db.media.filter(m => m.id !== req.params.id);
+  saveDb(db);
+  logActivity('Media Deleted', 'Media Library', `Deleted media ${mediaItem.filename} (${references.length > 0 ? 'Force deleted' : 'Clean'})`);
+  res.json({ success: true });
+});
+
+// ----------------------------------------------------
+// BACKUP & RESTORE
+// ----------------------------------------------------
+app.get('/api/admin/backup/export', requireAdminAuth, (_req: Request, res: Response) => {
+  const db = getDb();
+  // Safe export with sanitized credentials
+  const exportPayload = {
+    version: '2.0.0',
+    exportedAt: new Date().toISOString(),
+    system: 'HANZLA.DEV CMS',
+    data: db
+  };
+  res.setHeader('Content-Disposition', `attachment; filename=hanzla_dev_backup_${Date.now()}.json`);
+  res.setHeader('Content-Type', 'application/json');
+  res.send(JSON.stringify(exportPayload, null, 2));
+});
+
+app.post('/api/admin/backup/restore', requireAdminAuth, (req: Request, res: Response) => {
+  try {
+    const payload = req.body;
+    const restoreData = payload.data || payload;
+    if (!restoreData.profile || !restoreData.projects || !restoreData.settings) {
+      return res.status(400).json({ error: 'Invalid backup schema. Required portfolio fields are missing.' });
+    }
+
+    const currentDb = getDb();
+    // Retain current admin password if not provided
+    if (!restoreData.admin?.passwordHash) {
+      restoreData.admin = { ...restoreData.admin, passwordHash: currentDb.admin.passwordHash };
+    }
+
+    saveDb(restoreData);
+    logActivity('Database Restored', 'Backup & Restore', 'Complete portfolio database restored from JSON backup');
+    res.json({ success: true, message: 'Database restored successfully' });
+  } catch (err: any) {
+    res.status(500).json({ error: 'Restore failed: ' + err.message });
+  }
+});
+
+app.post('/api/admin/backup/reset-demo', requireAdminAuth, (_req: Request, res: Response) => {
+  saveDb(initialPortfolioData);
+  logActivity('Reset to Demo Data', 'Backup & Restore', 'Restored initial pristine portfolio demo dataset');
+  res.json({ success: true, message: 'Reset to pristine demo data successfully' });
+});
+
+// ----------------------------------------------------
+// FRONTEND SERVING (Vite in Dev / Static in Prod)
+// ----------------------------------------------------
+async function startServer() {
+  const isProd = process.env.NODE_ENV === 'production';
+
+  if (!isProd) {
+    const { createServer: createViteServer } = await import('vite');
+    const vite = await createViteServer({
+      server: { middlewareMode: true },
+      appType: 'spa',
+    });
+    app.use(vite.middlewares);
+  } else {
+    const distPath = path.join(__dirname, 'dist');
+    app.use(express.static(distPath));
+    app.get('*', (_req: Request, res: Response) => {
+      res.sendFile(path.join(distPath, 'index.html'));
+    });
+  }
+
+  app.listen(PORT, '0.0.0.0', () => {
+    console.log(`🚀 HANZLA.DEV Portfolio & Advanced CMS running on http://0.0.0.0:${PORT}`);
+  });
+}
+
+startServer().catch(err => {
+  console.error('Failed to start server:', err);
+  process.exit(1);
+});

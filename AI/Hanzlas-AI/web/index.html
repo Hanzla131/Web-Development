@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-accent="blue">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="hanzla-token" content="__HANZLA_TOKEN__" />
+  <title>HANZLA'S AI</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-square-outline" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></symbol>
+    <symbol id="i-logo" viewBox="0 0 48 48"><path d="M24 3c1.8 9.7 6.3 14.2 16 16-9.7 1.8-14.2 6.3-16 16-1.8-9.7-6.3-14.2-16-16 9.7-1.8 14.2-6.3 16-16z" fill="currentColor" stroke="none"/><path d="M38 31c.7 3.7 2.3 5.3 6 6-3.7.7-5.3 2.3-6 6-.7-3.7-2.3-5.3-6-6 3.7-.7 5.3-2.3 6-6z" fill="currentColor" stroke="none" opacity=".7"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" /></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 19v3" /> <path d="M19 10v2a7 7 0 0 1-14 0v-2" /> <rect x="9" y="2" width="6" height="13" rx="3" /></symbol>
+    <symbol id="i-pc" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2" /> <line x1="8" x2="16" y1="21" y2="21" /> <line x1="12" x2="12" y1="17" y2="21" /></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" /></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24"><path d="M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19" /> <circle cx="18" cy="16" r="3" /> <circle cx="6" cy="19" r="3" /></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /> <rect x="2" y="4" width="20" height="16" rx="2" /></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /> <path d="M2 12h20" /></symbol>
+    <symbol id="i-brain" viewBox="0 0 24 24"><path d="M12 18V5" /> <path d="M15 13a4.17 4.17 0 01-3-4 4.17 4.17 0 01-3 4" /> <path d="M17.707 6.294A3 3 0 1012 5a3 3 0 10-5.707 1.294" /> <path d="M17.996 5.125a4 4 0 012.526 5.77" /> <path d="M18 18a4 4 0 002-7.465" /> <path d="M19.967 17.482a4 4 0 11-7.967.517 4 4 0 11-7.967-.517" /> <path d="M6 18a4 4 0 01-2-7.465" /> <path d="M6.004 5.125a4 4 0 00-2.526 5.77" /></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z" /></symbol>
+    <symbol id="i-activity" viewBox="0 0 24 24"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" /></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /> <circle cx="12" cy="12" r="3" /></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" /> <path d="m21.854 2.147-10.94 10.939" /></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" /></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="14" y="3" width="5" height="18" rx="1" /> <rect x="5" y="3" width="5" height="18" rx="1" /></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M21 4v16" /> <path d="M6.029 4.285A2 2 0 0 0 3 6v12a2 2 0 0 0 3.029 1.715l9.997-5.998a2 2 0 0 0 .003-3.432z" /></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="M17.971 4.285A2 2 0 0 1 21 6v12a2 2 0 0 1-3.029 1.715l-9.997-5.998a2 2 0 0 1-.003-3.432z" /> <path d="M3 20V4" /></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="M12 5v14" /></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M10 11v6" /> <path d="M14 11v6" /> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /> <path d="M3 6h18" /> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /> <path d="M21 3v5h-5" /> <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /> <path d="M8 16H3v5" /></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7" /> <path d="M12 19V5" /></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14" /> <path d="m19 12-7 7-7-7" /></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /></symbol>
+    <symbol id="i-vol" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /></symbol>
+    <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 2v10" /> <path d="M18.4 6.6a9 9 0 1 1-12.77.04" /></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><path d="M12 20v2" /> <path d="M12 2v2" /> <path d="M17 20v2" /> <path d="M17 2v2" /> <path d="M2 12h2" /> <path d="M2 17h2" /> <path d="M2 7h2" /> <path d="M20 12h2" /> <path d="M20 17h2" /> <path d="M20 7h2" /> <path d="M7 20v2" /> <path d="M7 2v2" /> <rect x="4" y="4" width="16" height="16" rx="2" /> <rect x="8" y="8" width="8" height="8" rx="1" /></symbol>
+    <symbol id="i-ram" viewBox="0 0 24 24"><path d="M12 12v-2" /> <path d="M12 18v-2" /> <path d="M16 12v-2" /> <path d="M16 18v-2" /> <path d="M2 11h1.5" /> <path d="M20 18v-2" /> <path d="M20.5 11H22" /> <path d="M4 18v-2" /> <path d="M8 12v-2" /> <path d="M8 18v-2" /> <rect x="2" y="6" width="20" height="10" rx="2" /></symbol>
+    <symbol id="i-disk" viewBox="0 0 24 24"><path d="M10 16h.01" /> <path d="M2.212 11.577a2 2 0 0 0-.212.896V18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5.527a2 2 0 0 0-.212-.896L18.55 5.11A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" /> <path d="M21.946 12.013H2.054" /> <path d="M6 16h.01" /></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M12 20h.01" /> <path d="M2 8.82a15 15 0 0 1 20 0" /> <path d="M5 12.859a10 10 0 0 1 14 0" /> <path d="M8.5 16.429a5 5 0 0 1 7 0" /></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><path d="M12 19h8" /> <path d="m4 17 6-6-6-6" /></symbol>
+    <symbol id="i-gpu" viewBox="0 0 24 24"><path d="M5.5 20H8" /> <path d="M17 9h.01" /> <rect width="10" height="16" x="12" y="4" rx="2" /> <path d="M8 6H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h4" /> <circle cx="17" cy="15" r="1" /></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2" /> <path d="M17 3h2a2 2 0 0 1 2 2v2" /> <path d="M21 17v2a2 2 0 0 1-2 2h-2" /> <path d="M7 21H5a2 2 0 0 1-2-2v-2" /> <circle cx="12" cy="12" r="1" /> <path d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0" /></symbol>
+    <symbol id="i-gamepad" viewBox="0 0 24 24"><line x1="6" x2="10" y1="11" y2="11" /> <line x1="8" x2="8" y1="9" y2="13" /> <line x1="15" x2="15.01" y1="12" y2="12" /> <line x1="18" x2="18.01" y1="10" y2="10" /> <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z" /></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M12 6v6l4 2" /></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" /></symbol>
+    <symbol id="i-broom" viewBox="0 0 24 24"><path d="m16 22-1-4" /> <path d="M19 14a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2h-3a1 1 0 0 1-1-1V4a2 2 0 0 0-4 0v5a1 1 0 0 1-1 1H6a2 2 0 0 0-2 2v1a1 1 0 0 0 1 1" /> <path d="M19 14H5l-1.973 6.767A1 1 0 0 0 4 22h16a1 1 0 0 0 .973-1.233z" /> <path d="m8 22 1-4" /></symbol>
+    <symbol id="i-robot" viewBox="0 0 24 24"><path d="M12 8V4H8" /> <rect width="16" height="12" x="4" y="8" rx="2" /> <path d="M2 14h2" /> <path d="M20 14h2" /> <path d="M15 13v2" /> <path d="M9 13v2" /></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z" /> <circle cx="12" cy="13" r="3" /></symbol>
+    <symbol id="i-command" viewBox="0 0 24 24"><path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3" /></symbol>
+    <symbol id="i-battery" viewBox="0 0 24 24"><path d="M22 14v-4" /> <path d="M6 14v-4" /> <rect x="2" y="6" width="16" height="12" rx="2" /></symbol>
+    <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" /> <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09" /> <path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z" /> <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05" /></symbol>
+    <symbol id="i-wand" viewBox="0 0 24 24"><path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72" /> <path d="m14 7 3 3" /> <path d="M5 6v4" /> <path d="M19 14v4" /> <path d="M10 2v2" /> <path d="M7 8H3" /> <path d="M21 16h-4" /> <path d="M11 3H9" /></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M13 5h8" /> <path d="M13 12h8" /> <path d="M13 19h8" /> <path d="m3 17 2 2 4-4" /> <path d="m3 7 2 2 4-4" /></symbol>
+  </defs>
+</svg>
+
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="bg-glow" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i></div>
+
+<div class="titlebar pywebview-drag-region" id="titlebar">
+  <svg class="i" style="width:16px;height:16px;color:var(--accent)"><use href="#i-logo"/></svg>
+  <div class="tb-title pywebview-drag-region">HANZLA'S <i>AI</i></div>
+  <button class="tb-btn" id="tbMin" aria-label="Minimise"><svg class="i"><use href="#i-minus"/></svg></button>
+  <button class="tb-btn" id="tbMax" aria-label="Maximise"><svg class="i"><use href="#i-square-outline"/></svg></button>
+  <button class="tb-btn close" id="tbClose" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button>
+</div>
+
+<div class="app" id="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <svg class="i logo"><use href="#i-logo"/></svg>
+      <div class="brand-text"><h1>HANZLA'S AI</h1><p>Your Personal AI. Your PC. Your Control.</p></div>
+    </div>
+    <nav class="nav" id="nav" aria-label="Sections">
+      <button class="nav-item active" data-page="home"><svg class="i"><use href="#i-home"/></svg><span>Home</span></button>
+      <button class="nav-item" data-page="chat"><svg class="i"><use href="#i-chat"/></svg><span>AI Chat</span></button>
+      <button class="nav-item" data-page="voice"><svg class="i"><use href="#i-mic"/></svg><span>Voice Assistant</span></button>
+      <button class="nav-item" data-page="pc"><svg class="i"><use href="#i-pc"/></svg><span>PC Control</span></button>
+      <button class="nav-item" data-page="files"><svg class="i"><use href="#i-folder"/></svg><span>File Manager</span></button>
+      <button class="nav-item" data-page="spotify"><svg class="i"><use href="#i-music"/></svg><span>Spotify Control</span></button>
+      <button class="nav-item" data-page="email"><svg class="i"><use href="#i-mail"/></svg><span>Email Assistant</span></button>
+      <button class="nav-item" data-page="browser"><svg class="i"><use href="#i-globe"/></svg><span>Browser Automation</span></button>
+      <button class="nav-item" data-page="gamemode"><svg class="i"><use href="#i-gamepad"/></svg><span>Game Mode</span></button>
+      <button class="nav-item" data-page="vision"><svg class="i"><use href="#i-eye"/></svg><span>Screen Vision</span></button>
+      <button class="nav-item" data-page="memory"><svg class="i"><use href="#i-brain"/></svg><span>Memory</span></button>
+      <button class="nav-item" data-page="automation"><svg class="i"><use href="#i-bolt"/></svg><span>Automation Center</span></button>
+      <button class="nav-item" data-page="monitor"><svg class="i"><use href="#i-activity"/></svg><span>System Monitor</span></button>
+      <button class="nav-item" data-page="settings"><svg class="i"><use href="#i-gear"/></svg><span>Settings</span></button>
+      <button class="nav-item" data-page="about"><svg class="i"><use href="#i-info"/></svg><span>About</span></button>
+    </nav>
+    <div class="sidebar-foot"><span class="dot" id="sbDot"></span><span id="sbStatus">Connecting…</span></div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn" id="collapseBtn" title="Collapse sidebar" aria-label="Collapse sidebar"><svg class="i"><use href="#i-menu"/></svg></button>
+      <h2 id="pageTitle">Home</h2>
+      <button class="kbd-btn" id="paletteBtn" title="Command palette (Ctrl+K)"><svg class="i"><use href="#i-search"/></svg><span>Search & commands</span><kbd>Ctrl K</kbd></button>
+      <div class="seg" id="replySeg" role="group" aria-label="How should I answer?" title="How should I answer?">
+        <button data-mode="auto" class="on">Auto</button><button data-mode="text">Text</button><button data-mode="voice">Voice</button>
+      </div>
+      <div class="pills">
+        <span class="pill" id="pillOllama"><span class="dot"></span>Ollama</span>
+        <span class="pill" id="pillModel"><span class="dot"></span>No model</span>
+        <span class="pill" id="pillVoice"><span class="dot"></span>Voice</span>
+        <span class="pill access" id="pillAccess" title="Full PC access"><span class="dot"></span>Full access</span>
+      </div>
+      <button class="icon-btn" id="themeBtn" title="Switch light / dark" aria-label="Switch light or dark mode"><svg class="i"><use href="#i-sun"/></svg></button>
+    </header>
+
+    <main class="content" id="content">
+
+      <!-- HOME -->
+      <section class="page active" id="page-home">
+        <div class="hero glass">
+          <div class="hero-img" aria-hidden="true"></div><div class="moon" aria-hidden="true"></div>
+          <div class="hero-text">
+            <h3 id="greeting">Good evening</h3>
+            <p class="muted">How can I help you today?</p>
+          </div>
+          <div class="clock-card">
+            <div class="clock" id="clock">--:--</div>
+            <div class="muted" id="dateLine">—</div>
+            <div class="muted small" id="osLine">—</div>
+          </div>
+        </div>
+        <form class="askbar glass" id="homeAsk">
+          <button type="button" class="round-btn" id="homeMic" title="Speak" aria-label="Speak"><svg class="i"><use href="#i-mic"/></svg></button>
+          <input id="homeInput" type="text" autocomplete="off" placeholder="Ask me anything…" />
+          <button type="submit" class="round-btn ghost" aria-label="Send"><svg class="i"><use href="#i-send"/></svg></button>
+        </form>
+        <div class="chips" id="homeChips">
+          <button class="chip" data-cmd="open youtube">YouTube</button>
+          <button class="chip" data-cmd="what time is it">Check time</button>
+          <button class="chip" data-cmd="open vs code">VS Code</button>
+          <button class="chip" data-cmd="play relaxing music">Play music</button>
+          <button class="chip" data-cmd="how much ram am i using">RAM usage</button>
+        </div>
+        <div class="grid g-home">
+          <article class="card glass status-card span-2"><header><h4>System status</h4><button class="link" data-go="monitor">Open monitor</button></header>
+            <div class="status-top">
+              <div class="health-ring" id="homeHealth"></div>
+              <ul class="alerts" id="homeAlerts"></ul>
+            </div>
+            <div class="gauges" id="homeGauges"></div>
+            <div class="spark-row">
+              <div class="spark"><span class="spark-lbl">CPU</span><canvas id="spCpuHome" height="46"></canvas></div>
+              <div class="spark"><span class="spark-lbl">RAM</span><canvas id="spRamHome" height="46"></canvas></div>
+              <div class="spark"><span class="spark-lbl">Network ↓</span><canvas id="spNetHome" height="46"></canvas></div>
+            </div></article>
+          <article class="card glass"><header><h4>Connections</h4></header>
+            <ul class="kv" id="connList"></ul></article>
+          <article class="card glass"><header><h4>Quick actions</h4></header>
+            <div class="tile-grid" id="quickTiles"></div></article>
+          <article class="card glass"><header><h4>Recent activity</h4><button class="link" data-go="memory">See all</button></header>
+            <ul class="feed" id="homeActivity"></ul></article>
+          <article class="card glass"><header><h4>Recent conversations</h4><button class="link" data-go="chat">Open chat</button></header>
+            <ul class="feed" id="homeConvs"></ul></article>
+          <article class="card glass"><header><h4>Automation</h4><button class="link" data-go="automation">Open</button></header>
+            <div id="homeAutomation" class="muted">No workflow running.</div></article>
+        </div>
+      </section>
+
+      <!-- CHAT -->
+      <section class="page" id="page-chat">
+        <div class="chat-layout">
+          <aside class="conv-list glass">
+            <button class="btn primary block" id="newChat"><svg class="i"><use href="#i-plus"/></svg>New chat</button>
+            <ul id="convList"></ul>
+          </aside>
+          <div class="chat-main glass">
+            <div class="chat-head">
+              <label class="small muted" for="modelSelect">Model</label>
+              <select id="modelSelect"></select>
+              <span class="muted small" id="modelNote"></span>
+            </div>
+            <div class="messages" id="chatMessages" aria-live="polite"></div>
+            <form class="composer" id="chatForm">
+              <textarea id="chatInput" rows="1" placeholder="Message Hanzla's AI… (Enter to send, Shift+Enter for a new line)"></textarea>
+              <button type="button" class="round-btn ghost" id="chatMic" title="Speak" aria-label="Speak"><svg class="i"><use href="#i-mic"/></svg></button>
+              <button type="submit" class="round-btn" id="chatSend" aria-label="Send"><svg class="i"><use href="#i-send"/></svg></button>
+              <button type="button" class="round-btn danger hidden" id="chatStop" title="Stop" aria-label="Stop"><svg class="i"><use href="#i-stop"/></svg></button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- VOICE -->
+      <section class="page" id="page-voice">
+        <div class="voice-stage glass orb-stage">
+          <canvas id="orb" width="420" height="420" role="img" aria-label="Voice orb. Click to talk."></canvas>
+          <div class="orb-state"><div class="state" id="voiceState">Ready</div>
+            <div class="muted small" id="voiceHint">Click the orb or press the microphone and speak.</div>
+            <div class="orb-meter" aria-hidden="true"><i id="orbMeter"></i></div></div>
+          <div class="voice-controls centered">
+            <button class="mic-big" id="voiceMic" aria-label="Start listening"><svg class="i"><use href="#i-mic"/></svg></button>
+            <button class="btn" id="voiceStopSpeak"><svg class="i"><use href="#i-stop"/></svg>Stop speaking</button>
+            <span class="tag" id="stackTag">checking voice…</span>
+          </div>
+        </div>
+        <div class="grid g-2">
+          <article class="card glass"><header><h4>Voice settings</h4></header>
+            <label class="field"><span>How should I answer?</span>
+              <select id="voiceMode"><option value="auto">Auto — speak only when I ask by microphone</option><option value="voice">Always answer in voice</option><option value="text">Text only — never speak</option></select></label>
+            <label class="field"><span>Listening engine</span>
+              <select id="voiceEngine"><option value="server">Windows microphone (Python)</option><option value="browser">Browser microphone</option></select></label>
+            <label class="field"><span>Microphone (Windows engine)</span>
+              <select id="micSelect"></select></label>
+            <p class="muted small" id="voiceNote"></p>
+            <div class="row-between" style="margin-top:12px"><div><strong>Wake word “Hey Hanzla”</strong><div class="muted small" id="wakeNote">Off. Listens on this PC only; nothing is recorded or sent anywhere.</div></div>
+              <label class="switch"><input type="checkbox" id="wakeToggle" aria-label="Wake word" /><i></i></label></div>
+            <p class="muted small" id="stackNote"></p>
+          </article>
+          <article class="card glass"><header><h4>Conversation</h4></header>
+            <div class="messages small-msgs" id="voiceLog"></div>
+            <form class="inline-form" id="voiceForm"><input id="voiceInput" placeholder="Or type a command…" autocomplete="off" /><button class="btn primary" type="submit">Send</button></form>
+          </article>
+        </div>
+        <article class="card glass"><header><h4>Try saying</h4></header>
+          <div class="chips" id="voiceExamples">
+            <button class="chip" data-cmd="open spotify">Open Spotify</button>
+            <button class="chip" data-cmd="find my python project">Find my Python project</button>
+            <button class="chip" data-cmd="open vs code">Open VS Code</button>
+            <button class="chip" data-cmd="play relaxing music">Play relaxing music</button>
+            <button class="chip" data-cmd="how much ram am i using">How much RAM am I using?</button>
+            <button class="chip" data-cmd="write an email to my teacher">Write an email to my teacher</button>
+          </div></article>
+      </section>
+
+      <!-- PC CONTROL -->
+      <section class="page" id="page-pc">
+        <div class="grid g-2">
+          <article class="card glass"><header><h4>Open an application</h4></header>
+            <div class="tile-grid" id="appTiles"></div>
+            <form class="inline-form" id="appForm"><input id="appName" placeholder="Any installed app, e.g. Word, Chrome, Discord" autocomplete="off" /><button class="btn primary" type="submit">Open</button></form>
+            <button class="link" id="listAppsBtn">Show installed apps</button>
+            <pre class="out hidden" id="appsOut"></pre>
+          </article>
+          <article class="card glass"><header><h4>Folders &amp; Windows</h4></header>
+            <div class="tile-grid" id="folderTiles"></div>
+            <h5>Power</h5>
+            <div class="btn-row">
+              <button class="btn" data-power="lock"><svg class="i"><use href="#i-lock"/></svg>Lock</button>
+              <button class="btn" data-power="restart"><svg class="i"><use href="#i-refresh"/></svg>Restart</button>
+              <button class="btn danger" data-power="shutdown"><svg class="i"><use href="#i-power"/></svg>Shut down</button>
+            </div>
+            <p class="muted small">Power actions always ask for confirmation first.</p>
+          </article>
+        </div>
+        <article class="card glass"><header><h4>Windows tools</h4><span class="muted small">One click — built-in Windows tools</span></header>
+          <div class="tile-grid tools" id="toolTiles"></div></article>
+        <article class="card glass"><header><h4>Running applications</h4><button class="link" id="reloadProcs">Refresh</button></header>
+          <div class="table-wrap"><table class="table" id="procTable"><thead><tr><th>Process</th><th>PID</th><th>Memory</th></tr></thead><tbody></tbody></table></div></article>
+      </section>
+
+      <!-- FILES -->
+      <section class="page" id="page-files">
+        <div class="files-layout">
+          <article class="card glass files-left">
+            <form class="inline-form" id="fileSearchForm"><input id="fileSearch" placeholder="Search file names in permitted folders…" autocomplete="off" /><button class="btn primary" type="submit"><svg class="i"><use href="#i-search"/></svg></button></form>
+            <div class="crumbs" id="crumbs"></div>
+            <ul class="file-list" id="fileList"></ul>
+            <div class="btn-row">
+              <button class="btn" id="newFolderBtn"><svg class="i"><use href="#i-plus"/></svg>Folder</button>
+              <button class="btn" id="newFileBtn"><svg class="i"><use href="#i-plus"/></svg>Text file</button>
+              <button class="btn" id="organizeBtn">Organise this folder</button>
+              <button class="btn" id="dupBtn">Find duplicates</button>
+            </div>
+          </article>
+          <article class="card glass files-right">
+            <header><h4 id="previewTitle">Preview</h4></header>
+            <div class="btn-row" id="previewActions"></div>
+            <pre class="out" id="filePreview">Select a file to read or summarise it.</pre>
+          </article>
+        </div>
+      </section>
+
+      <!-- SPOTIFY -->
+      <section class="page" id="page-spotify">
+        <div class="grid g-2">
+          <article class="card glass"><header><h4>Now playing</h4></header>
+            <div class="np" id="nowPlaying"><div class="muted">Spotify API not connected. The controls below still work through your keyboard media keys.</div></div>
+            <div class="player">
+              <button class="round-btn ghost" data-sp="previous" aria-label="Previous"><svg class="i"><use href="#i-prev"/></svg></button>
+              <button class="round-btn" data-sp="play" aria-label="Play or pause"><svg class="i"><use href="#i-play"/></svg></button>
+              <button class="round-btn ghost" data-sp="next" aria-label="Next"><svg class="i"><use href="#i-next"/></svg></button>
+              <button class="round-btn ghost" data-sp="volume_down" aria-label="Volume down">−<svg class="i"><use href="#i-vol"/></svg></button>
+              <button class="round-btn ghost" data-sp="volume_up" aria-label="Volume up">+<svg class="i"><use href="#i-vol"/></svg></button>
+            </div>
+            <div class="btn-row"><button class="btn primary" id="spLaunch">Launch Spotify</button></div>
+          </article>
+          <article class="card glass"><header><h4>Search &amp; play</h4></header>
+            <form class="inline-form" id="spForm"><input id="spQuery" placeholder="Song, artist or playlist (e.g. relaxing music)" autocomplete="off" />
+              <select id="spKind"><option value="track">Songs</option><option value="artist">Artists</option><option value="playlist">Playlists</option></select>
+              <button class="btn primary" type="submit">Search</button></form>
+            <ul class="feed" id="spResults"></ul>
+          </article>
+        </div>
+        <article class="card glass"><header><h4>Connection</h4></header>
+          <ul class="kv" id="spStatus"></ul>
+          <div class="btn-row"><button class="btn" id="spConnect">Connect Spotify (optional)</button><button class="btn" id="spDisconnect">Disconnect</button></div>
+          <p class="muted small">Without connecting: launch Spotify, open a search, and use play/pause/next/previous/volume media keys. With your own free Spotify developer app (SPOTIFY_CLIENT_ID in .env): in-app search, play a chosen song/playlist and see the current track. Playback commands through Spotify's API require a Premium account.</p>
+        </article>
+      </section>
+
+      <!-- EMAIL -->
+      <section class="page" id="page-email">
+        <div class="grid g-2">
+          <article class="card glass"><header><h4>Compose with AI</h4></header>
+            <form class="stack" id="emailAiForm">
+              <input id="emailAiReq" placeholder="e.g. write an email to my teacher asking for a deadline extension" autocomplete="off" />
+              <button class="btn primary" type="submit">Write draft</button>
+            </form>
+            <hr/>
+            <h5>Draft</h5>
+            <div class="stack" id="draftEditor">
+              <input id="dTo" placeholder="To (email address)" />
+              <input id="dSubject" placeholder="Subject" />
+              <textarea id="dBody" rows="9" placeholder="Message"></textarea>
+              <div class="btn-row">
+                <button class="btn" id="dSave">Save draft</button>
+                <button class="btn primary" id="dSend"><svg class="i"><use href="#i-send"/></svg>Review &amp; send</button>
+              </div>
+            </div>
+            <p class="muted small" id="emailNote"></p>
+          </article>
+          <article class="card glass"><header><h4>Saved drafts</h4></header>
+            <ul class="feed" id="draftList"></ul>
+          </article>
+        </div>
+        <div class="grid g-2">
+          <article class="card glass"><header><h4>Summarise / reply</h4></header>
+            <div class="stack">
+              <textarea id="mailPaste" rows="6" placeholder="Paste an email or conversation here…"></textarea>
+              <input id="replyHow" placeholder="Reply instruction (optional), e.g. politely say yes" />
+              <div class="btn-row"><button class="btn" id="mailSum">Summarise</button><button class="btn" id="mailReply">Generate reply draft</button></div>
+              <pre class="out hidden" id="mailOut"></pre>
+            </div></article>
+          <article class="card glass"><header><h4>Inbox (read-only)</h4></header>
+            <form class="inline-form" id="inboxForm"><input id="inboxQ" placeholder="Search text (optional)" /><button class="btn" type="submit">Load</button></form>
+            <ul class="feed" id="inboxList"><li class="muted">Needs Gmail app password in .env — see README.</li></ul></article>
+        </div>
+      </section>
+
+      <!-- BROWSER -->
+      <section class="page" id="page-browser">
+        <div class="grid g-2">
+          <article class="card glass"><header><h4>Open a website</h4></header>
+            <form class="inline-form" id="urlForm"><input id="urlInput" placeholder="example.com or https://…" autocomplete="off" /><button class="btn primary" type="submit">Open</button></form>
+            <h5>Search the web</h5>
+            <form class="inline-form" id="webForm"><input id="webInput" placeholder="Search Google…" autocomplete="off" /><button class="btn primary" type="submit">Search</button></form>
+          </article>
+          <article class="card glass"><header><h4>Shortcuts</h4></header>
+            <div class="tile-grid" id="siteTiles"></div></article>
+        </div>
+        <article class="card glass"><header><h4>What this page can do</h4></header>
+          <p class="muted">Opens websites and searches in your default browser, and workflows can include "Open a website" steps. Clicking buttons and filling forms inside web pages (true browser automation) needs a tool such as Playwright, which is not bundled to keep the app light — only http/https links are ever opened.</p></article>
+      </section>
+
+      <!-- MEMORY -->
+      <section class="page" id="page-memory">
+        <div class="tabs" id="memTabs">
+          <button class="tab active" data-tab="notes">Notes &amp; instructions</button>
+          <button class="tab" data-tab="reminders">Reminders</button>
+          <button class="tab" data-tab="convs">Conversations</button>
+          <button class="tab" data-tab="activity">Activity &amp; tasks</button>
+          <button class="tab" data-tab="prefs">Preferences</button>
+        </div>
+        <article class="card glass" id="memBody"></article>
+        <article class="card glass"><header><h4>Danger zone</h4></header>
+          <p class="muted small">Everything is stored locally in a SQLite file on your PC. Passwords and secrets are refused automatically.</p>
+          <div class="inline-form"><input id="wipeInput" placeholder='Type DELETE to enable' /><button class="btn danger" id="wipeBtn">Delete all memory</button></div></article>
+      </section>
+
+      <!-- AUTOMATION -->
+      <section class="page" id="page-automation">
+        <div class="tabs" id="autoTabs" role="tablist">
+          <button class="on" data-sub="workflows"><svg class="i"><use href="#i-list"/></svg>Workflows</button>
+          <button data-sub="triggers"><svg class="i"><use href="#i-clock"/></svg>Triggers</button>
+          <button data-sub="tidy"><svg class="i"><use href="#i-broom"/></svg>Smart Tidy</button>
+        </div>
+        <div class="subpage on" id="sub-workflows">
+        <div class="grid g-2">
+          <article class="card glass"><header><h4>Workflow builder</h4></header>
+            <input id="wfName" placeholder="Workflow name" />
+            <ol class="steps" id="wfSteps"></ol>
+            <div class="inline-form"><select id="wfAddType"></select><button class="btn" id="wfAdd"><svg class="i"><use href="#i-plus"/></svg>Add step</button></div>
+            <div class="btn-row"><button class="btn primary" id="wfRun"><svg class="i"><use href="#i-play"/></svg>Run now</button><button class="btn" id="wfSave">Save</button><button class="btn" id="wfClear">Clear</button></div>
+          </article>
+          <article class="card glass"><header><h4>Saved workflows</h4></header>
+            <ul class="feed" id="wfList"></ul>
+            <h5>Starter examples</h5>
+            <ul class="feed" id="wfSamples"></ul></article>
+        </div>
+        <article class="card glass"><header><h4>Runs</h4></header><div id="runs" class="muted">Nothing has run yet.</div></article>
+      </div>
+        <div class="subpage" id="sub-triggers">
+          <div class="grid g-2">
+            <article class="card glass"><header><h4>New trigger</h4></header>
+              <input id="trName" placeholder="Name, e.g. Low battery saver" maxlength="80" />
+              <div class="inline-form"><select id="trKind"><option value="event">When something happens</option><option value="schedule">On a schedule</option></select></div>
+              <div id="trEvent" class="form-grid">
+                <label class="field"><span>Condition</span><select id="trMetric"></select></label>
+                <label class="field" id="trOpWrap"><span>Is</span><select id="trOp"><option value="<">below</option><option value=">">above</option></select></label>
+                <label class="field" id="trValWrap"><span>Percent / app name</span><input id="trValue" value="20" /></label>
+                <label class="field"><span>For (seconds)</span><input id="trFor" type="number" min="0" max="3600" value="30" /></label>
+                <label class="field" id="trPlugWrap"><span>Battery</span><select id="trPlug"><option value="1">only when unplugged</option><option value="0">always</option></select></label>
+              </div>
+              <div id="trSched" class="form-grid" hidden>
+                <label class="field"><span>Cron (min hour day month weekday)</span><input id="trCron" value="0 9 * * 1-5" class="mono" /></label>
+                <label class="field"><span>…or every N minutes</span><input id="trEvery" type="number" min="1" max="1440" placeholder="e.g. 30" /></label>
+              </div>
+              <div class="form-grid">
+                <label class="field"><span>Then</span><select id="trAction"></select></label>
+                <label class="field" id="trArgWrap"><span id="trArgLbl">Details</span><input id="trArg" /></label>
+                <label class="field"><span>Cool-down (min)</span><input id="trCool" type="number" min="1" max="1440" value="10" /></label>
+              </div>
+              <div class="btn-row"><button class="btn primary" id="trSave"><svg class="i"><use href="#i-plus"/></svg>Save trigger</button></div>
+              <p class="muted small">Triggers only use a fixed list of actions - they can never run commands. Rules that close apps ask for your approval once, when saved.</p>
+            </article>
+            <article class="card glass"><header><h4>Your triggers</h4></header><ul class="trig-list" id="trList"></ul></article>
+          </div>
+        </div>
+        <div class="subpage" id="sub-tidy">
+          <div class="grid g-2">
+            <article class="card glass"><header><h4>Smart Tidy</h4></header>
+              <p class="muted">Groups loose files into PDFs, Images, Code and more. Reads file <em>names</em> only, never moves anything outside your permitted folders, never overwrites, and can be undone.</p>
+              <form class="inline-form" id="tidyForm"><input id="tidyPath" placeholder="C:\Users\you\Downloads" autocomplete="off" /><button class="btn primary" type="submit">Preview</button></form>
+              <label class="row-between" style="margin-top:10px"><span class="small">Let the local AI sort unknown file types by name</span><span class="switch"><input type="checkbox" id="tidyAi" /><i></i></span></label>
+              <div id="tidyPreview" class="muted" style="margin-top:12px"></div>
+              <div class="btn-row"><button class="btn primary" id="tidyApply" disabled>Tidy now</button><button class="btn" id="tidyUndo">Undo last tidy</button></div>
+            </article>
+            <article class="card glass"><header><h4>Headless web read</h4></header>
+              <p class="muted">Reads a page in a hidden browser - no window pops up. Public websites only.</p>
+              <form class="inline-form" id="webReadForm"><input id="webReadUrl" placeholder="https://example.com" autocomplete="off" /><button class="btn primary" type="submit">Read</button></form>
+              <div class="shot-answer" id="webReadOut" hidden></div>
+              <p class="muted small" id="webReadNote"></p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- GAME MODE -->
+      <section class="page" id="page-gamemode">
+        <div class="grid g-2">
+          <article class="card glass glow"><header><h4>Performance booster</h4></header>
+            <div class="row-between"><div><div class="hero-num" id="gmFree">—</div><div class="muted small">RAM available now</div></div>
+              <label class="switch" title="Game Mode"><input type="checkbox" id="gmToggle" aria-label="Game Mode" /><i></i></label></div>
+            <p class="muted small" id="gmNote">Closes a short list of safe background apps (cloud sync, chat, updaters) to free RAM. It never closes your game, Windows, security or audio services.</p>
+            <label class="row-between"><span class="small">Also close browsers</span><span class="switch"><input type="checkbox" id="gmBrowsers" /><i></i></span></label>
+            <div class="btn-row"><button class="btn" id="gmScan"><svg class="i"><use href="#i-search"/></svg>Preview</button><button class="btn" id="gmRestore">Turn off &amp; restore apps</button></div>
+          </article>
+          <article class="card glass"><header><h4>What would be closed</h4></header><ul class="proc-list" id="gmList"></ul>
+            <label class="field"><span>Extra apps to close (file names, comma separated)</span><input id="gmExtra" placeholder="epicwebhelper.exe, cortana.exe" /></label>
+            <div class="btn-row"><button class="btn" id="gmSaveExtra">Save list</button></div></article>
+        </div>
+      </section>
+
+      <!-- SCREEN VISION -->
+      <section class="page" id="page-vision">
+        <div class="grid g-2">
+          <article class="card glass glow"><header><h4>Ask about your screen</h4></header>
+            <p class="muted">Captures your screen locally and asks a local vision model. Nothing is saved or uploaded. Shortcut: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> from anywhere.</p>
+            <form class="inline-form" id="visionForm"><input id="visionQ" placeholder="Analyze this broken code output on my screen" autocomplete="off" /><button class="btn primary" type="submit"><svg class="i"><use href="#i-camera"/></svg>Capture &amp; ask</button></form>
+            <label class="row-between" style="margin-top:8px"><span class="small">Hide this window first (capture only the active app)</span><span class="switch"><input type="checkbox" id="visionHide" checked /><i></i></span></label>
+            <div class="shot-answer" id="visionOut" hidden></div>
+          </article>
+          <article class="card glass"><header><h4>Vision model</h4></header>
+            <ul class="kv" id="visionInfo"></ul>
+            <p class="muted small">Install one once: <code>ollama pull moondream</code> (small, fast on CPU) or <code>ollama pull llama3.2-vision</code> (more accurate, needs ~8 GB free RAM).</p></article>
+        </div>
+      </section>
+
+      <!-- MONITOR -->
+      <section class="page" id="page-monitor">
+        <article class="card glass mon-hero" id="monHero">
+          <div class="health-ring big" id="monHealth"></div>
+          <div class="mon-hero-text">
+            <h3 id="monVerdict">Checking your PC…</h3>
+            <p class="muted" id="monSub">Live data refreshes every 2 seconds.</p>
+            <ul class="alerts" id="monAlerts"></ul>
+          </div>
+          <div class="mon-facts" id="monFacts"></div>
+        </article>
+
+        <div class="grid g-4 mon-live" id="monLive">
+          <article class="card glass live" data-k="cpu"><header><h4><svg class="i"><use href="#i-cpu"/></svg>CPU</h4><b class="big-num" id="vCpu">—</b></header><canvas id="chCpu" height="90"></canvas><div class="muted small" id="dCpu"></div></article>
+          <article class="card glass live" data-k="ram"><header><h4><svg class="i"><use href="#i-ram"/></svg>Memory</h4><b class="big-num" id="vRam">—</b></header><canvas id="chRam" height="90"></canvas><div class="muted small" id="dRam"></div></article>
+          <article class="card glass live" data-k="net"><header><h4><svg class="i"><use href="#i-wifi"/></svg>Network</h4><b class="big-num" id="vNet">—</b></header><canvas id="chNet" height="90"></canvas><div class="muted small" id="dNet"></div></article>
+          <article class="card glass live" data-k="gpu"><header><h4><svg class="i"><use href="#i-gpu"/></svg><span id="gpuTitle">GPU</span></h4><b class="big-num" id="vGpu">—</b></header><canvas id="chGpu" height="90"></canvas><div class="muted small" id="dGpu"></div></article>
+        </div>
+
+        <div class="grid g-2">
+          <article class="card glass"><header><h4>CPU cores</h4><span class="muted small" id="coreNote"></span></header><div class="cores" id="monCores"></div></article>
+          <article class="card glass"><header><h4>Drives</h4></header><div class="drives" id="monDrives"></div></article>
+        </div>
+
+        <article class="card glass"><header><h4>Processes</h4>
+          <div class="proc-tools">
+            <input id="procSearch" placeholder="Filter by name…" autocomplete="off" />
+            <div class="seg" id="procSort" role="group" aria-label="Sort processes"><button data-sort="cpu" class="on">CPU</button><button data-sort="memory">Memory</button></div>
+          </div></header>
+          <div class="table-wrap"><table class="table proc" id="monProcs"><thead><tr><th>Process</th><th>PID</th><th>CPU</th><th>Memory</th><th></th></tr></thead><tbody></tbody></table></div>
+          <p class="muted small">Ending a task always asks you to confirm first. Windows system processes are protected.</p></article>
+
+        <article class="card glass"><header><h4>Details</h4></header><ul class="kv two-col" id="monDetails"></ul></article>
+      </section>
+
+      <!-- SETTINGS -->
+      <section class="page" id="page-settings">
+        <div class="grid g-2">
+          <article class="card glass"><header><h4>Appearance</h4></header>
+            <label class="field"><span>Your name</span><input id="setName" placeholder="Name shown in the greeting" /></label>
+            <label class="field"><span>Theme</span><select id="setTheme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+            <div class="field"><span>Accent colour</span><div class="swatches" id="swatches"></div></div>
+          </article>
+          <article class="card glass"><header><h4>Local AI (Ollama)</h4></header>
+            <div id="setOllama" class="muted">Checking…</div>
+            <label class="field"><span>Active model</span><select id="setModel"></select></label>
+            <button class="btn" id="refreshModels"><svg class="i"><use href="#i-refresh"/></svg>Re-scan models</button>
+          </article>
+        </div>
+        <div class="grid g-2">
+          <article class="card glass"><header><h4>PC file access</h4></header>
+            <label class="switch-row">
+              <span class="switch">
+                <input type="checkbox" id="setFull" />
+                <i></i>
+              </span>
+              <span>
+                <b>Full PC access</b> <span class="badge-on">ON by default</span><br/>
+                <small class="muted">“open …”, search, read and file tools work on every drive. For your protection secrets (.env, keys, password files) stay unreadable, Windows/Program Files folders are never modified, and delete / overwrite / organise / end task / power actions always ask for one click first.</small>
+              </span>
+            </label>
+            <h5>Permitted folders (used when full access is off)</h5>
+            <ul class="feed" id="dirList"></ul>
+            <form class="inline-form" id="dirForm"><input id="dirInput" placeholder="C:\Users\You\Projects" autocomplete="off" /><button class="btn primary" type="submit">Add</button></form>
+          </article>
+          <article class="card glass"><header><h4>Accounts &amp; secrets</h4></header>
+            <ul class="kv" id="setAccounts"></ul>
+            <p class="muted small">Secrets live in the <code>.env</code> file next to the app (never in the browser or database, never sent to the AI). Edit that file, then restart.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section class="page" id="page-about">
+        <article class="card glass about">
+          <svg class="i logo big"><use href="#i-logo"/></svg>
+          <h3>HANZLA'S AI</h3>
+          <p class="muted">Your Personal AI. Your PC. Your Control.</p>
+          <p>Version 4.0 — a Windows desktop AI assistant with a local web dashboard, built and customised by Hanzla.</p>
+          <p class="muted">Based on the open-source <b>Jervis</b> project by Adib Sunasra (MIT licence). Local AI by Ollama. No paid services are required for core features.</p>
+          <ul class="kv" id="aboutList"></ul>
+          <h5>Needs an outside account, internet or approval</h5>
+          <ul class="bullets">
+            <li>Speech recognition (Google web speech) needs internet. Reading replies aloud is offline.</li>
+            <li>Spotify API search/now-playing: your own free developer app; playback commands need Spotify Premium.</li>
+            <li>Gmail inbox/send: Gmail app password (needs 2-Step Verification). Without it, Send opens your mail app.</li>
+            <li>Ollama models are free but must be downloaded once (internet).</li>
+          </ul>
+        </article>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<div class="modal-back hidden" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+  <div class="modal glass">
+    <h3 id="confirmTitle">Please confirm</h3>
+    <pre class="out" id="confirmText"></pre>
+    <div class="btn-row end"><button class="btn" id="confirmNo">Cancel</button><button class="btn primary" id="confirmYes">Confirm</button></div>
+  </div>
+</div>
+<div class="modal-back hidden" id="palette" role="dialog" aria-modal="true" aria-label="Command palette">
+  <div class="modal glass palette">
+    <input id="palInput" placeholder="Go to a page, or type a command (open my resume, play music…)" autocomplete="off" />
+    <ul id="palList"></ul>
+  </div>
+</div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script src="/app.js"></script>
+<script src="/orb.js"></script>
+<script src="/features.js"></script>
+</body>
+</html>
