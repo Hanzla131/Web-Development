@@ -904,7 +904,7 @@ class Person:
 
 p=Person("Hanzla", 15)
 print(p.__dict__)  # Output: {'name': 'Hanzla', 'age': 15}
-print(help(p))  # Output: Help information for the Person object3
+help(p)  # Output: Help information for the Person object3
 """#>>>>help(str) The help() function provides detailed information about the specified object, including its methods, attributes, and documentation. It is a useful tool for understanding how to use a particular class or function in Python.
 # Help on class str in module builtins:
 
